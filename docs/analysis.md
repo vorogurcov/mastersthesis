@@ -1,9 +1,17 @@
 ## Questions
 1. What is the structure of the provided dataset?
 
-features? model outcome space Y? |Y| - ?
+A: Event stream. It will be provided as Dataset(?) to be easily used.
 
 2. What is the subject of the Master's thesis(paper)?
+
+A: Нейронка для работы с датасетом студентов
+
+3. Что за jeff модель?
+"jeff модель 300млн параметров, эмбеддит текст и она выбирает ответ."
+
+Нашел такую, но она за 9.11 https://huggingface.co/docs/transformers/main/ru/model_doc/jev 
+Нашел такую, но она какая-то непопулярная и там не 300млн параметров https://huggingface.co/mstrasser/jeff-base
 
 
 ## Possible models

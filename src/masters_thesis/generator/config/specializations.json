@@ -1,0 +1,39 @@
+{
+  "specializations": [
+    {
+      "id": "pmi_sys",
+      "name": "Системное программирование",
+      "direction_id": "pmi"
+    },
+    {
+      "id": "pmi_ml",
+      "name": "Машинное обучение",
+      "direction_id": "pmi"
+    },
+    {
+      "id": "pmi_theory",
+      "name": "Теоретическая информатика",
+      "direction_id": "pmi"
+    },
+    {
+      "id": "ivt_se",
+      "name": "Программная инженерия",
+      "direction_id": "ivt"
+    },
+    {
+      "id": "ivt_csys",
+      "name": "Вычислительные системы",
+      "direction_id": "ivt"
+    },
+    {
+      "id": "ling_comp",
+      "name": "Компьютерная лингвистика",
+      "direction_id": "ling"
+    },
+    {
+      "id": "ling_trans",
+      "name": "Перевод и межкультурная коммуникация",
+      "direction_id": "ling"
+    }
+  ]
+}

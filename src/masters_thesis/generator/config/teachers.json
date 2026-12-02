@@ -1,0 +1,2740 @@
+{
+  "teachers": [
+    {
+      "id": "cs_s1_c1__even",
+      "name": "История / чётный набор",
+      "fio": "Иванова Анастасия Дмитриевна",
+      "subject_id": "cs_s1_c1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "cs_s1_c1__odd",
+      "name": "История / нечётный набор",
+      "fio": "Иванов Андрей Петрович",
+      "subject_id": "cs_s1_c1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "cs_s1_c2__even",
+      "name": "Иностранный язык / чётный набор",
+      "fio": "Иванов Александр Артёмович",
+      "subject_id": "cs_s1_c2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s1_c2__odd",
+      "name": "Иностранный язык / нечётный набор",
+      "fio": "Иванова Валентина Викторовна",
+      "subject_id": "cs_s1_c2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s2_c1__even",
+      "name": "Философия / чётный набор",
+      "fio": "Иванова Виктория Васильевна",
+      "subject_id": "cs_s2_c1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "cs_s2_c1__odd",
+      "name": "Философия / нечётный набор",
+      "fio": "Иванова Анна Евгеньевна",
+      "subject_id": "cs_s2_c1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s2_c2__even",
+      "name": "Правоведение / чётный набор",
+      "fio": "Иванов Артём Николаевич",
+      "subject_id": "cs_s2_c2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s2_c2__odd",
+      "name": "Правоведение / нечётный набор",
+      "fio": "Иванов Алексей Максимович",
+      "subject_id": "cs_s2_c2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "cs_s3_c1__even",
+      "name": "Экономика / чётный набор",
+      "fio": "Иванов Александр Александрович",
+      "subject_id": "cs_s3_c1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s3_c1__odd",
+      "name": "Экономика / нечётный набор",
+      "fio": "Иванов Алексей Дмитриевич",
+      "subject_id": "cs_s3_c1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s3_c2__even",
+      "name": "Культурология / чётный набор",
+      "fio": "Иванов Вадим Владимирович",
+      "subject_id": "cs_s3_c2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "cs_s3_c2__odd",
+      "name": "Культурология / нечётный набор",
+      "fio": "Иванова Алина Николаевна",
+      "subject_id": "cs_s3_c2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "cs_s4_c1__even",
+      "name": "Социология / чётный набор",
+      "fio": "Иванова Вера Денисовна",
+      "subject_id": "cs_s4_c1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s4_c1__odd",
+      "name": "Социология / нечётный набор",
+      "fio": "Иванов Андрей Васильевич",
+      "subject_id": "cs_s4_c1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s4_c2__even",
+      "name": "Экология / чётный набор",
+      "fio": "Иванов Александр Сергеевич",
+      "subject_id": "cs_s4_c2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "cs_s4_c2__odd",
+      "name": "Экология / нечётный набор",
+      "fio": "Иванов Борис Кириллович",
+      "subject_id": "cs_s4_c2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s5_c1__even",
+      "name": "Деловой иностранный язык / чётный набор",
+      "fio": "Иванова Анна Алексеевна",
+      "subject_id": "cs_s5_c1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s5_c1__odd",
+      "name": "Деловой иностранный язык / нечётный набор",
+      "fio": "Иванов Алексей Борисович",
+      "subject_id": "cs_s5_c1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "cs_s6_c1__even",
+      "name": "Межкультурная коммуникация / чётный набор",
+      "fio": "Иванов Андрей Дмитриевич",
+      "subject_id": "cs_s6_c1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s6_c1__odd",
+      "name": "Межкультурная коммуникация / нечётный набор",
+      "fio": "Иванова Алина Романовна",
+      "subject_id": "cs_s6_c1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s7_c1__even",
+      "name": "Основы проектной деятельности / чётный набор",
+      "fio": "Иванова Валентина Васильевна",
+      "subject_id": "cs_s7_c1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "cs_s7_c1__odd",
+      "name": "Основы проектной деятельности / нечётный набор",
+      "fio": "Иванов Андрей Владимирович",
+      "subject_id": "cs_s7_c1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "cs_s8_c1__even",
+      "name": "Профессиональная этика / чётный набор",
+      "fio": "Иванов Вадим Максимович",
+      "subject_id": "cs_s8_c1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "cs_s8_c1__odd",
+      "name": "Профессиональная этика / нечётный набор",
+      "fio": "Иванов Вадим Борисович",
+      "subject_id": "cs_s8_c1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_csys_s5_a1__even",
+      "name": "Вычислительные системы, семестр 5, модуль 1 / чётный набор",
+      "fio": "Иванов Вадим Кириллович",
+      "subject_id": "ivt_csys_s5_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_csys_s5_a1__odd",
+      "name": "Вычислительные системы, семестр 5, модуль 1 / нечётный набор",
+      "fio": "Иванов Алексей Викторович",
+      "subject_id": "ivt_csys_s5_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_csys_s5_a2__even",
+      "name": "Вычислительные системы, семестр 5, модуль 2 / чётный набор",
+      "fio": "Иванова Вера Ивановна",
+      "subject_id": "ivt_csys_s5_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_csys_s5_a2__odd",
+      "name": "Вычислительные системы, семестр 5, модуль 2 / нечётный набор",
+      "fio": "Иванов Борис Александрович",
+      "subject_id": "ivt_csys_s5_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_csys_s6_a1__even",
+      "name": "Вычислительные системы, семестр 6, модуль 1 / чётный набор",
+      "fio": "Иванова Анастасия Петровна",
+      "subject_id": "ivt_csys_s6_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_csys_s6_a1__odd",
+      "name": "Вычислительные системы, семестр 6, модуль 1 / нечётный набор",
+      "fio": "Иванова Вера Максимовна",
+      "subject_id": "ivt_csys_s6_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_csys_s6_a2__even",
+      "name": "Вычислительные системы, семестр 6, модуль 2 / чётный набор",
+      "fio": "Иванова Вера Ярославовна",
+      "subject_id": "ivt_csys_s6_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_csys_s6_a2__odd",
+      "name": "Вычислительные системы, семестр 6, модуль 2 / нечётный набор",
+      "fio": "Иванова Виктория Артёмовна",
+      "subject_id": "ivt_csys_s6_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_csys_s7_a1__even",
+      "name": "Вычислительные системы, семестр 7, модуль 1 / чётный набор",
+      "fio": "Иванова Вера Юрьевна",
+      "subject_id": "ivt_csys_s7_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_csys_s7_a1__odd",
+      "name": "Вычислительные системы, семестр 7, модуль 1 / нечётный набор",
+      "fio": "Иванов Вадим Дмитриевич",
+      "subject_id": "ivt_csys_s7_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_csys_s7_a2__even",
+      "name": "Вычислительные системы, семестр 7, модуль 2 / чётный набор",
+      "fio": "Иванов Андрей Романович",
+      "subject_id": "ivt_csys_s7_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_csys_s7_a2__odd",
+      "name": "Вычислительные системы, семестр 7, модуль 2 / нечётный набор",
+      "fio": "Иванов Алексей Евгеньевич",
+      "subject_id": "ivt_csys_s7_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_csys_s8_a1__even",
+      "name": "Вычислительные системы, семестр 8, модуль 1 / чётный набор",
+      "fio": "Иванова Виктория Романовна",
+      "subject_id": "ivt_csys_s8_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_csys_s8_a1__odd",
+      "name": "Вычислительные системы, семестр 8, модуль 1 / нечётный набор",
+      "fio": "Иванов Андрей Денисович",
+      "subject_id": "ivt_csys_s8_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_csys_s8_a2__even",
+      "name": "Вычислительные системы, семестр 8, модуль 2 / чётный набор",
+      "fio": "Иванов Борис Викторович",
+      "subject_id": "ivt_csys_s8_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_csys_s8_a2__odd",
+      "name": "Вычислительные системы, семестр 8, модуль 2 / нечётный набор",
+      "fio": "Иванова Вера Кирилловна",
+      "subject_id": "ivt_csys_s8_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s1_p1__even",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 1 / чётный набор",
+      "fio": "Иванова Анна Дмитриевна",
+      "subject_id": "ivt_s1_p1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_s1_p1__odd",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 1 / нечётный набор",
+      "fio": "Иванов Борис Петрович",
+      "subject_id": "ivt_s1_p1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_s1_p2__even",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 2 / чётный набор",
+      "fio": "Иванова Алина Викторовна",
+      "subject_id": "ivt_s1_p2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s1_p2__odd",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 2 / нечётный набор",
+      "fio": "Иванова Алина Васильевна",
+      "subject_id": "ivt_s1_p2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s1_p3__even",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 3 / чётный набор",
+      "fio": "Иванова Анна Владимировна",
+      "subject_id": "ivt_s1_p3",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_s1_p3__odd",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 3 / нечётный набор",
+      "fio": "Иванов Алексей Юрьевич",
+      "subject_id": "ivt_s1_p3",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s1_p4__even",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 4 / чётный набор",
+      "fio": "Иванов Александр Евгеньевич",
+      "subject_id": "ivt_s1_p4",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s1_p4__odd",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 4 / нечётный набор",
+      "fio": "Иванов Артём Кириллович",
+      "subject_id": "ivt_s1_p4",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_s2_p1__even",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 1 / чётный набор",
+      "fio": "Иванова Анастасия Юрьевна",
+      "subject_id": "ivt_s2_p1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s2_p1__odd",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 1 / нечётный набор",
+      "fio": "Иванова Валентина Юрьевна",
+      "subject_id": "ivt_s2_p1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s2_p2__even",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 2 / чётный набор",
+      "fio": "Иванова Анна Михайловна",
+      "subject_id": "ivt_s2_p2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_s2_p2__odd",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 2 / нечётный набор",
+      "fio": "Иванов Алексей Михайлович",
+      "subject_id": "ivt_s2_p2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_s2_p3__even",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 3 / чётный набор",
+      "fio": "Иванов Вадим Романович",
+      "subject_id": "ivt_s2_p3",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s2_p3__odd",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 3 / нечётный набор",
+      "fio": "Иванов Артём Максимович",
+      "subject_id": "ivt_s2_p3",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s2_p4__even",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 4 / чётный набор",
+      "fio": "Иванов Борис Михайлович",
+      "subject_id": "ivt_s2_p4",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_s2_p4__odd",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 4 / нечётный набор",
+      "fio": "Иванова Виктория Александровна",
+      "subject_id": "ivt_s2_p4",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s3_p1__even",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 1 / чётный набор",
+      "fio": "Иванова Валентина Максимовна",
+      "subject_id": "ivt_s3_p1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s3_p1__odd",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 1 / нечётный набор",
+      "fio": "Иванов Александр Дмитриевич",
+      "subject_id": "ivt_s3_p1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_s3_p2__even",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 2 / чётный набор",
+      "fio": "Иванов Алексей Кириллович",
+      "subject_id": "ivt_s3_p2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s3_p2__odd",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 2 / нечётный набор",
+      "fio": "Иванова Анастасия Денисовна",
+      "subject_id": "ivt_s3_p2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s3_p3__even",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 3 / чётный набор",
+      "fio": "Иванова Алина Фёдоровна",
+      "subject_id": "ivt_s3_p3",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_s3_p3__odd",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 3 / нечётный набор",
+      "fio": "Иванов Артём Викторович",
+      "subject_id": "ivt_s3_p3",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_s3_p4__even",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 4 / чётный набор",
+      "fio": "Иванов Александр Романович",
+      "subject_id": "ivt_s3_p4",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s3_p4__odd",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 4 / нечётный набор",
+      "fio": "Иванова Анна Фёдоровна",
+      "subject_id": "ivt_s3_p4",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s4_p1__even",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 1 / чётный набор",
+      "fio": "Иванова Анна Васильевна",
+      "subject_id": "ivt_s4_p1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_s4_p1__odd",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 1 / нечётный набор",
+      "fio": "Иванова Виктория Ярославовна",
+      "subject_id": "ivt_s4_p1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s4_p2__even",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 2 / чётный набор",
+      "fio": "Иванов Андрей Евгеньевич",
+      "subject_id": "ivt_s4_p2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s4_p2__odd",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 2 / нечётный набор",
+      "fio": "Иванова Виктория Денисовна",
+      "subject_id": "ivt_s4_p2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_s4_p3__even",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 3 / чётный набор",
+      "fio": "Иванов Александр Андреевич",
+      "subject_id": "ivt_s4_p3",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s4_p3__odd",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 3 / нечётный набор",
+      "fio": "Иванов Алексей Павлович",
+      "subject_id": "ivt_s4_p3",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s4_p4__even",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 4 / чётный набор",
+      "fio": "Иванова Анастасия Евгеньевна",
+      "subject_id": "ivt_s4_p4",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_s4_p4__odd",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 4 / нечётный набор",
+      "fio": "Иванова Валентина Ярославовна",
+      "subject_id": "ivt_s4_p4",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_s5_h1__even",
+      "name": "Информатика и вычислительная техника, семестр 5, общий профиль 1 / чётный набор",
+      "fio": "Иванов Артём Артёмович",
+      "subject_id": "ivt_s5_h1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s5_h1__odd",
+      "name": "Информатика и вычислительная техника, семестр 5, общий профиль 1 / нечётный набор",
+      "fio": "Иванова Анастасия Михайловна",
+      "subject_id": "ivt_s5_h1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s5_h2__even",
+      "name": "Информатика и вычислительная техника, семестр 5, общий профиль 2 / чётный набор",
+      "fio": "Иванова Вера Борисовна",
+      "subject_id": "ivt_s5_h2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_s5_h2__odd",
+      "name": "Информатика и вычислительная техника, семестр 5, общий профиль 2 / нечётный набор",
+      "fio": "Иванова Анна Ярославовна",
+      "subject_id": "ivt_s5_h2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s6_h1__even",
+      "name": "Информатика и вычислительная техника, семестр 6, общий профиль 1 / чётный набор",
+      "fio": "Иванова Анастасия Владимировна",
+      "subject_id": "ivt_s6_h1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s6_h1__odd",
+      "name": "Информатика и вычислительная техника, семестр 6, общий профиль 1 / нечётный набор",
+      "fio": "Иванов Вадим Иванович",
+      "subject_id": "ivt_s6_h1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_s6_h2__even",
+      "name": "Информатика и вычислительная техника, семестр 6, общий профиль 2 / чётный набор",
+      "fio": "Иванов Борис Максимович",
+      "subject_id": "ivt_s6_h2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s6_h2__odd",
+      "name": "Информатика и вычислительная техника, семестр 6, общий профиль 2 / нечётный набор",
+      "fio": "Иванова Галина Александровна",
+      "subject_id": "ivt_s6_h2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s7_h1__even",
+      "name": "Информатика и вычислительная техника, семестр 7, общий профиль 1 / чётный набор",
+      "fio": "Иванова Анна Кирилловна",
+      "subject_id": "ivt_s7_h1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_s7_h1__odd",
+      "name": "Информатика и вычислительная техника, семестр 7, общий профиль 1 / нечётный набор",
+      "fio": "Иванов Борис Юрьевич",
+      "subject_id": "ivt_s7_h1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_s7_h2__even",
+      "name": "Информатика и вычислительная техника, семестр 7, общий профиль 2 / чётный набор",
+      "fio": "Иванов Артём Андреевич",
+      "subject_id": "ivt_s7_h2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s7_h2__odd",
+      "name": "Информатика и вычислительная техника, семестр 7, общий профиль 2 / нечётный набор",
+      "fio": "Иванов Андрей Артёмович",
+      "subject_id": "ivt_s7_h2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s8_h1__even",
+      "name": "Информатика и вычислительная техника, семестр 8, общий профиль 1 / чётный набор",
+      "fio": "Иванова Вера Артёмовна",
+      "subject_id": "ivt_s8_h1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_s8_h1__odd",
+      "name": "Информатика и вычислительная техника, семестр 8, общий профиль 1 / нечётный набор",
+      "fio": "Иванов Вадим Алексеевич",
+      "subject_id": "ivt_s8_h1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s8_h2__even",
+      "name": "Информатика и вычислительная техника, семестр 8, общий профиль 2 / чётный набор",
+      "fio": "Иванова Виктория Павловна",
+      "subject_id": "ivt_s8_h2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_s8_h2__odd",
+      "name": "Информатика и вычислительная техника, семестр 8, общий профиль 2 / нечётный набор",
+      "fio": "Иванова Валентина Денисовна",
+      "subject_id": "ivt_s8_h2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_se_s5_a1__even",
+      "name": "Программная инженерия, семестр 5, модуль 1 / чётный набор",
+      "fio": "Иванов Вадим Григорьевич",
+      "subject_id": "ivt_se_s5_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_se_s5_a1__odd",
+      "name": "Программная инженерия, семестр 5, модуль 1 / нечётный набор",
+      "fio": "Иванов Алексей Григорьевич",
+      "subject_id": "ivt_se_s5_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_se_s5_a2__even",
+      "name": "Программная инженерия, семестр 5, модуль 2 / чётный набор",
+      "fio": "Иванова Анастасия Григорьевна",
+      "subject_id": "ivt_se_s5_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_se_s5_a2__odd",
+      "name": "Программная инженерия, семестр 5, модуль 2 / нечётный набор",
+      "fio": "Иванова Анна Николаевна",
+      "subject_id": "ivt_se_s5_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_se_s6_a1__even",
+      "name": "Программная инженерия, семестр 6, модуль 1 / чётный набор",
+      "fio": "Иванова Виктория Дмитриевна",
+      "subject_id": "ivt_se_s6_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_se_s6_a1__odd",
+      "name": "Программная инженерия, семестр 6, модуль 1 / нечётный набор",
+      "fio": "Иванова Вера Васильевна",
+      "subject_id": "ivt_se_s6_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_se_s6_a2__even",
+      "name": "Программная инженерия, семестр 6, модуль 2 / чётный набор",
+      "fio": "Иванов Вадим Николаевич",
+      "subject_id": "ivt_se_s6_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_se_s6_a2__odd",
+      "name": "Программная инженерия, семестр 6, модуль 2 / нечётный набор",
+      "fio": "Иванова Виктория Николаевна",
+      "subject_id": "ivt_se_s6_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_se_s7_a1__even",
+      "name": "Программная инженерия, семестр 7, модуль 1 / чётный набор",
+      "fio": "Иванова Вера Александровна",
+      "subject_id": "ivt_se_s7_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_se_s7_a1__odd",
+      "name": "Программная инженерия, семестр 7, модуль 1 / нечётный набор",
+      "fio": "Иванов Артём Михайлович",
+      "subject_id": "ivt_se_s7_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_se_s7_a2__even",
+      "name": "Программная инженерия, семестр 7, модуль 2 / чётный набор",
+      "fio": "Иванов Алексей Сергеевич",
+      "subject_id": "ivt_se_s7_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_se_s7_a2__odd",
+      "name": "Программная инженерия, семестр 7, модуль 2 / нечётный набор",
+      "fio": "Иванов Алексей Денисович",
+      "subject_id": "ivt_se_s7_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_se_s8_a1__even",
+      "name": "Программная инженерия, семестр 8, модуль 1 / чётный набор",
+      "fio": "Иванов Вадим Денисович",
+      "subject_id": "ivt_se_s8_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ivt_se_s8_a1__odd",
+      "name": "Программная инженерия, семестр 8, модуль 1 / нечётный набор",
+      "fio": "Иванов Василий Андреевич",
+      "subject_id": "ivt_se_s8_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ivt_se_s8_a2__even",
+      "name": "Программная инженерия, семестр 8, модуль 2 / чётный набор",
+      "fio": "Иванов Андрей Павлович",
+      "subject_id": "ivt_se_s8_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ivt_se_s8_a2__odd",
+      "name": "Программная инженерия, семестр 8, модуль 2 / нечётный набор",
+      "fio": "Иванов Борис Андреевич",
+      "subject_id": "ivt_se_s8_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_ml_s5_a1__even",
+      "name": "Машинное обучение, семестр 5, модуль 1 / чётный набор",
+      "fio": "Иванова Анастасия Николаевна",
+      "subject_id": "pmi_ml_s5_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_ml_s5_a1__odd",
+      "name": "Машинное обучение, семестр 5, модуль 1 / нечётный набор",
+      "fio": "Иванова Виктория Владимировна",
+      "subject_id": "pmi_ml_s5_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_ml_s5_a2__even",
+      "name": "Машинное обучение, семестр 5, модуль 2 / чётный набор",
+      "fio": "Иванов Борис Романович",
+      "subject_id": "pmi_ml_s5_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_ml_s5_a2__odd",
+      "name": "Машинное обучение, семестр 5, модуль 2 / нечётный набор",
+      "fio": "Иванов Борис Григорьевич",
+      "subject_id": "pmi_ml_s5_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_ml_s6_a1__even",
+      "name": "Машинное обучение, семестр 6, модуль 1 / чётный набор",
+      "fio": "Иванов Артём Романович",
+      "subject_id": "pmi_ml_s6_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_ml_s6_a1__odd",
+      "name": "Машинное обучение, семестр 6, модуль 1 / нечётный набор",
+      "fio": "Иванов Андрей Максимович",
+      "subject_id": "pmi_ml_s6_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_ml_s6_a2__even",
+      "name": "Машинное обучение, семестр 6, модуль 2 / чётный набор",
+      "fio": "Иванова Вера Дмитриевна",
+      "subject_id": "pmi_ml_s6_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_ml_s6_a2__odd",
+      "name": "Машинное обучение, семестр 6, модуль 2 / нечётный набор",
+      "fio": "Иванов Андрей Иванович",
+      "subject_id": "pmi_ml_s6_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_ml_s7_a1__even",
+      "name": "Машинное обучение, семестр 7, модуль 1 / чётный набор",
+      "fio": "Иванов Александр Павлович",
+      "subject_id": "pmi_ml_s7_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_ml_s7_a1__odd",
+      "name": "Машинное обучение, семестр 7, модуль 1 / нечётный набор",
+      "fio": "Иванова Анастасия Сергеевна",
+      "subject_id": "pmi_ml_s7_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_ml_s7_a2__even",
+      "name": "Машинное обучение, семестр 7, модуль 2 / чётный набор",
+      "fio": "Иванов Борис Евгеньевич",
+      "subject_id": "pmi_ml_s7_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_ml_s7_a2__odd",
+      "name": "Машинное обучение, семестр 7, модуль 2 / нечётный набор",
+      "fio": "Иванов Борис Денисович",
+      "subject_id": "pmi_ml_s7_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_ml_s8_a1__even",
+      "name": "Машинное обучение, семестр 8, модуль 1 / чётный набор",
+      "fio": "Иванова Анна Викторовна",
+      "subject_id": "pmi_ml_s8_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_ml_s8_a1__odd",
+      "name": "Машинное обучение, семестр 8, модуль 1 / нечётный набор",
+      "fio": "Иванов Андрей Фёдорович",
+      "subject_id": "pmi_ml_s8_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_ml_s8_a2__even",
+      "name": "Машинное обучение, семестр 8, модуль 2 / чётный набор",
+      "fio": "Иванов Артём Фёдорович",
+      "subject_id": "pmi_ml_s8_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_ml_s8_a2__odd",
+      "name": "Машинное обучение, семестр 8, модуль 2 / нечётный набор",
+      "fio": "Иванов Вадим Евгеньевич",
+      "subject_id": "pmi_ml_s8_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s1_p1__even",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 1 / чётный набор",
+      "fio": "Иванова Анна Романовна",
+      "subject_id": "pmi_s1_p1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_s1_p1__odd",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 1 / нечётный набор",
+      "fio": "Иванов Андрей Николаевич",
+      "subject_id": "pmi_s1_p1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_s1_p2__even",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 2 / чётный набор",
+      "fio": "Иванова Анастасия Ярославовна",
+      "subject_id": "pmi_s1_p2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s1_p2__odd",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 2 / нечётный набор",
+      "fio": "Иванов Алексей Васильевич",
+      "subject_id": "pmi_s1_p2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s1_p3__even",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 3 / чётный набор",
+      "fio": "Иванова Валентина Романовна",
+      "subject_id": "pmi_s1_p3",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_s1_p3__odd",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 3 / нечётный набор",
+      "fio": "Иванова Галина Андреевна",
+      "subject_id": "pmi_s1_p3",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s1_p4__even",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 4 / чётный набор",
+      "fio": "Иванов Алексей Фёдорович",
+      "subject_id": "pmi_s1_p4",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s1_p4__odd",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 4 / нечётный набор",
+      "fio": "Иванова Галина Владимировна",
+      "subject_id": "pmi_s1_p4",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_s2_p1__even",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 1 / чётный набор",
+      "fio": "Иванова Валентина Павловна",
+      "subject_id": "pmi_s2_p1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s2_p1__odd",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 1 / нечётный набор",
+      "fio": "Иванов Александр Владимирович",
+      "subject_id": "pmi_s2_p1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s2_p2__even",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 2 / чётный набор",
+      "fio": "Иванов Артём Александрович",
+      "subject_id": "pmi_s2_p2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_s2_p2__odd",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 2 / нечётный набор",
+      "fio": "Иванова Валентина Евгеньевна",
+      "subject_id": "pmi_s2_p2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_s2_p3__even",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 3 / чётный набор",
+      "fio": "Иванов Василий Владимирович",
+      "subject_id": "pmi_s2_p3",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s2_p3__odd",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 3 / нечётный набор",
+      "fio": "Иванов Борис Ярославович",
+      "subject_id": "pmi_s2_p3",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s2_p4__even",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 4 / чётный набор",
+      "fio": "Иванов Андрей Андреевич",
+      "subject_id": "pmi_s2_p4",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_s2_p4__odd",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 4 / нечётный набор",
+      "fio": "Иванов Борис Павлович",
+      "subject_id": "pmi_s2_p4",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s3_p1__even",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 1 / чётный набор",
+      "fio": "Иванова Виктория Алексеевна",
+      "subject_id": "pmi_s3_p1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s3_p1__odd",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 1 / нечётный набор",
+      "fio": "Иванова Анастасия Андреевна",
+      "subject_id": "pmi_s3_p1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_s3_p2__even",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 2 / чётный набор",
+      "fio": "Иванов Василий Александрович",
+      "subject_id": "pmi_s3_p2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s3_p2__odd",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 2 / нечётный набор",
+      "fio": "Иванов Артём Григорьевич",
+      "subject_id": "pmi_s3_p2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s3_p3__even",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 3 / чётный набор",
+      "fio": "Иванова Анна Борисовна",
+      "subject_id": "pmi_s3_p3",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_s3_p3__odd",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 3 / нечётный набор",
+      "fio": "Иванов Василий Борисович",
+      "subject_id": "pmi_s3_p3",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_s3_p4__even",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 4 / чётный набор",
+      "fio": "Иванов Алексей Ярославович",
+      "subject_id": "pmi_s3_p4",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s3_p4__odd",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 4 / нечётный набор",
+      "fio": "Иванова Вера Викторовна",
+      "subject_id": "pmi_s3_p4",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s4_p1__even",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 1 / чётный набор",
+      "fio": "Иванова Валентина Дмитриевна",
+      "subject_id": "pmi_s4_p1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_s4_p1__odd",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 1 / нечётный набор",
+      "fio": "Иванова Анна Максимовна",
+      "subject_id": "pmi_s4_p1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s4_p2__even",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 2 / чётный набор",
+      "fio": "Иванова Анастасия Александровна",
+      "subject_id": "pmi_s4_p2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s4_p2__odd",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 2 / нечётный набор",
+      "fio": "Иванова Валентина Борисовна",
+      "subject_id": "pmi_s4_p2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_s4_p3__even",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 3 / чётный набор",
+      "fio": "Иванов Борис Владимирович",
+      "subject_id": "pmi_s4_p3",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s4_p3__odd",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 3 / нечётный набор",
+      "fio": "Иванова Алина Сергеевна",
+      "subject_id": "pmi_s4_p3",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s4_p4__even",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 4 / чётный набор",
+      "fio": "Иванова Виктория Борисовна",
+      "subject_id": "pmi_s4_p4",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_s4_p4__odd",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 4 / нечётный набор",
+      "fio": "Иванова Вера Фёдоровна",
+      "subject_id": "pmi_s4_p4",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_s5_h1__even",
+      "name": "Прикладная математика и информатика, семестр 5, общий профиль 1 / чётный набор",
+      "fio": "Иванова Виктория Фёдоровна",
+      "subject_id": "pmi_s5_h1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s5_h1__odd",
+      "name": "Прикладная математика и информатика, семестр 5, общий профиль 1 / нечётный набор",
+      "fio": "Иванов Алексей Иванович",
+      "subject_id": "pmi_s5_h1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s5_h2__even",
+      "name": "Прикладная математика и информатика, семестр 5, общий профиль 2 / чётный набор",
+      "fio": "Иванова Вера Андреевна",
+      "subject_id": "pmi_s5_h2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_s5_h2__odd",
+      "name": "Прикладная математика и информатика, семестр 5, общий профиль 2 / нечётный набор",
+      "fio": "Иванова Алина Артёмовна",
+      "subject_id": "pmi_s5_h2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s6_h1__even",
+      "name": "Прикладная математика и информатика, семестр 6, общий профиль 1 / чётный набор",
+      "fio": "Иванова Вера Михайловна",
+      "subject_id": "pmi_s6_h1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s6_h1__odd",
+      "name": "Прикладная математика и информатика, семестр 6, общий профиль 1 / нечётный набор",
+      "fio": "Иванов Алексей Алексеевич",
+      "subject_id": "pmi_s6_h1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_s6_h2__even",
+      "name": "Прикладная математика и информатика, семестр 6, общий профиль 2 / чётный набор",
+      "fio": "Иванова Вера Николаевна",
+      "subject_id": "pmi_s6_h2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s6_h2__odd",
+      "name": "Прикладная математика и информатика, семестр 6, общий профиль 2 / нечётный набор",
+      "fio": "Иванов Борис Васильевич",
+      "subject_id": "pmi_s6_h2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s7_h1__even",
+      "name": "Прикладная математика и информатика, семестр 7, общий профиль 1 / чётный набор",
+      "fio": "Иванова Валентина Александровна",
+      "subject_id": "pmi_s7_h1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_s7_h1__odd",
+      "name": "Прикладная математика и информатика, семестр 7, общий профиль 1 / нечётный набор",
+      "fio": "Иванова Анна Ивановна",
+      "subject_id": "pmi_s7_h1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_s7_h2__even",
+      "name": "Прикладная математика и информатика, семестр 7, общий профиль 2 / чётный набор",
+      "fio": "Иванов Борис Сергеевич",
+      "subject_id": "pmi_s7_h2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s7_h2__odd",
+      "name": "Прикладная математика и информатика, семестр 7, общий профиль 2 / нечётный набор",
+      "fio": "Иванов Артём Васильевич",
+      "subject_id": "pmi_s7_h2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s8_h1__even",
+      "name": "Прикладная математика и информатика, семестр 8, общий профиль 1 / чётный набор",
+      "fio": "Иванова Валентина Артёмовна",
+      "subject_id": "pmi_s8_h1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_s8_h1__odd",
+      "name": "Прикладная математика и информатика, семестр 8, общий профиль 1 / нечётный набор",
+      "fio": "Иванов Андрей Кириллович",
+      "subject_id": "pmi_s8_h1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s8_h2__even",
+      "name": "Прикладная математика и информатика, семестр 8, общий профиль 2 / чётный набор",
+      "fio": "Иванова Валентина Ивановна",
+      "subject_id": "pmi_s8_h2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_s8_h2__odd",
+      "name": "Прикладная математика и информатика, семестр 8, общий профиль 2 / нечётный набор",
+      "fio": "Иванова Анна Александровна",
+      "subject_id": "pmi_s8_h2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_sys_s5_a1__even",
+      "name": "Системное программирование, семестр 5, модуль 1 / чётный набор",
+      "fio": "Иванова Валентина Алексеевна",
+      "subject_id": "pmi_sys_s5_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_sys_s5_a1__odd",
+      "name": "Системное программирование, семестр 5, модуль 1 / нечётный набор",
+      "fio": "Иванова Алина Максимовна",
+      "subject_id": "pmi_sys_s5_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_sys_s5_a2__even",
+      "name": "Системное программирование, семестр 5, модуль 2 / чётный набор",
+      "fio": "Иванов Александр Денисович",
+      "subject_id": "pmi_sys_s5_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_sys_s5_a2__odd",
+      "name": "Системное программирование, семестр 5, модуль 2 / нечётный набор",
+      "fio": "Иванова Виктория Григорьевна",
+      "subject_id": "pmi_sys_s5_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_sys_s6_a1__even",
+      "name": "Системное программирование, семестр 6, модуль 1 / чётный набор",
+      "fio": "Иванов Вадим Павлович",
+      "subject_id": "pmi_sys_s6_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_sys_s6_a1__odd",
+      "name": "Системное программирование, семестр 6, модуль 1 / нечётный набор",
+      "fio": "Иванова Анастасия Максимовна",
+      "subject_id": "pmi_sys_s6_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_sys_s6_a2__even",
+      "name": "Системное программирование, семестр 6, модуль 2 / чётный набор",
+      "fio": "Иванова Анастасия Кирилловна",
+      "subject_id": "pmi_sys_s6_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_sys_s6_a2__odd",
+      "name": "Системное программирование, семестр 6, модуль 2 / нечётный набор",
+      "fio": "Иванова Виктория Евгеньевна",
+      "subject_id": "pmi_sys_s6_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_sys_s7_a1__even",
+      "name": "Системное программирование, семестр 7, модуль 1 / чётный набор",
+      "fio": "Иванова Алина Михайловна",
+      "subject_id": "pmi_sys_s7_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_sys_s7_a1__odd",
+      "name": "Системное программирование, семестр 7, модуль 1 / нечётный набор",
+      "fio": "Иванова Анна Юрьевна",
+      "subject_id": "pmi_sys_s7_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_sys_s7_a2__even",
+      "name": "Системное программирование, семестр 7, модуль 2 / чётный набор",
+      "fio": "Иванов Вадим Фёдорович",
+      "subject_id": "pmi_sys_s7_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_sys_s7_a2__odd",
+      "name": "Системное программирование, семестр 7, модуль 2 / нечётный набор",
+      "fio": "Иванов Вадим Артёмович",
+      "subject_id": "pmi_sys_s7_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_sys_s8_a1__even",
+      "name": "Системное программирование, семестр 8, модуль 1 / чётный набор",
+      "fio": "Иванов Алексей Петрович",
+      "subject_id": "pmi_sys_s8_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_sys_s8_a1__odd",
+      "name": "Системное программирование, семестр 8, модуль 1 / нечётный набор",
+      "fio": "Иванов Артём Петрович",
+      "subject_id": "pmi_sys_s8_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_sys_s8_a2__even",
+      "name": "Системное программирование, семестр 8, модуль 2 / чётный набор",
+      "fio": "Иванов Василий Алексеевич",
+      "subject_id": "pmi_sys_s8_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_sys_s8_a2__odd",
+      "name": "Системное программирование, семестр 8, модуль 2 / нечётный набор",
+      "fio": "Иванов Александр Иванович",
+      "subject_id": "pmi_sys_s8_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_theory_s5_a1__even",
+      "name": "Теоретическая информатика, семестр 5, модуль 1 / чётный набор",
+      "fio": "Иванов Александр Юрьевич",
+      "subject_id": "pmi_theory_s5_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_theory_s5_a1__odd",
+      "name": "Теоретическая информатика, семестр 5, модуль 1 / нечётный набор",
+      "fio": "Иванова Алина Владимировна",
+      "subject_id": "pmi_theory_s5_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_theory_s5_a2__even",
+      "name": "Теоретическая информатика, семестр 5, модуль 2 / чётный набор",
+      "fio": "Иванов Алексей Артёмович",
+      "subject_id": "pmi_theory_s5_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_theory_s5_a2__odd",
+      "name": "Теоретическая информатика, семестр 5, модуль 2 / нечётный набор",
+      "fio": "Иванова Галина Васильевна",
+      "subject_id": "pmi_theory_s5_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_theory_s6_a1__even",
+      "name": "Теоретическая информатика, семестр 6, модуль 1 / чётный набор",
+      "fio": "Иванова Алина Александровна",
+      "subject_id": "pmi_theory_s6_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_theory_s6_a1__odd",
+      "name": "Теоретическая информатика, семестр 6, модуль 1 / нечётный набор",
+      "fio": "Иванов Андрей Михайлович",
+      "subject_id": "pmi_theory_s6_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_theory_s6_a2__even",
+      "name": "Теоретическая информатика, семестр 6, модуль 2 / чётный набор",
+      "fio": "Иванова Валентина Фёдоровна",
+      "subject_id": "pmi_theory_s6_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_theory_s6_a2__odd",
+      "name": "Теоретическая информатика, семестр 6, модуль 2 / нечётный набор",
+      "fio": "Иванов Артём Сергеевич",
+      "subject_id": "pmi_theory_s6_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_theory_s7_a1__even",
+      "name": "Теоретическая информатика, семестр 7, модуль 1 / чётный набор",
+      "fio": "Иванова Анна Артёмовна",
+      "subject_id": "pmi_theory_s7_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_theory_s7_a1__odd",
+      "name": "Теоретическая информатика, семестр 7, модуль 1 / нечётный набор",
+      "fio": "Иванова Вера Петровна",
+      "subject_id": "pmi_theory_s7_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_theory_s7_a2__even",
+      "name": "Теоретическая информатика, семестр 7, модуль 2 / чётный набор",
+      "fio": "Иванов Александр Петрович",
+      "subject_id": "pmi_theory_s7_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "pmi_theory_s7_a2__odd",
+      "name": "Теоретическая информатика, семестр 7, модуль 2 / нечётный набор",
+      "fio": "Иванов Вадим Васильевич",
+      "subject_id": "pmi_theory_s7_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_theory_s8_a1__even",
+      "name": "Теоретическая информатика, семестр 8, модуль 1 / чётный набор",
+      "fio": "Иванова Виктория Михайловна",
+      "subject_id": "pmi_theory_s8_a1",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_theory_s8_a1__odd",
+      "name": "Теоретическая информатика, семестр 8, модуль 1 / нечётный набор",
+      "fio": "Иванова Валентина Владимировна",
+      "subject_id": "pmi_theory_s8_a1",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "pmi_theory_s8_a2__even",
+      "name": "Теоретическая информатика, семестр 8, модуль 2 / чётный набор",
+      "fio": "Иванова Алина Денисовна",
+      "subject_id": "pmi_theory_s8_a2",
+      "institute_id": "cs",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "pmi_theory_s8_a2__odd",
+      "name": "Теоретическая информатика, семестр 8, модуль 2 / нечётный набор",
+      "fio": "Иванов Александр Борисович",
+      "subject_id": "pmi_theory_s8_a2",
+      "institute_id": "cs",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s1_c1__even",
+      "name": "История мировой культуры / чётный набор",
+      "fio": "Иванов Александр Николаевич",
+      "subject_id": "hum_s1_c1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "hum_s1_c1__odd",
+      "name": "История мировой культуры / нечётный набор",
+      "fio": "Иванова Алина Евгеньевна",
+      "subject_id": "hum_s1_c1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "hum_s1_c2__even",
+      "name": "Латинский язык / чётный набор",
+      "fio": "Иванова Виктория Кирилловна",
+      "subject_id": "hum_s1_c2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s1_c2__odd",
+      "name": "Латинский язык / нечётный набор",
+      "fio": "Иванова Алина Алексеевна",
+      "subject_id": "hum_s1_c2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s2_c1__even",
+      "name": "Философия языка / чётный набор",
+      "fio": "Иванов Артём Алексеевич",
+      "subject_id": "hum_s2_c1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "hum_s2_c1__odd",
+      "name": "Философия языка / нечётный набор",
+      "fio": "Иванова Анна Григорьевна",
+      "subject_id": "hum_s2_c1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s2_c2__even",
+      "name": "Античная литература / чётный набор",
+      "fio": "Иванов Александр Ярославович",
+      "subject_id": "hum_s2_c2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s2_c2__odd",
+      "name": "Античная литература / нечётный набор",
+      "fio": "Иванова Вера Романовна",
+      "subject_id": "hum_s2_c2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "hum_s3_c1__even",
+      "name": "Введение в языкознание / чётный набор",
+      "fio": "Иванов Андрей Ярославович",
+      "subject_id": "hum_s3_c1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s3_c1__odd",
+      "name": "Введение в языкознание / нечётный набор",
+      "fio": "Иванова Валентина Михайловна",
+      "subject_id": "hum_s3_c1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s3_c2__even",
+      "name": "Риторика / чётный набор",
+      "fio": "Иванов Артём Владимирович",
+      "subject_id": "hum_s3_c2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "hum_s3_c2__odd",
+      "name": "Риторика / нечётный набор",
+      "fio": "Иванова Валентина Григорьевна",
+      "subject_id": "hum_s3_c2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "hum_s4_c1__even",
+      "name": "Мировая художественная культура / чётный набор",
+      "fio": "Иванова Галина Викторовна",
+      "subject_id": "hum_s4_c1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s4_c1__odd",
+      "name": "Мировая художественная культура / нечётный набор",
+      "fio": "Иванова Анастасия Ивановна",
+      "subject_id": "hum_s4_c1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s4_c2__even",
+      "name": "Основы филологии / чётный набор",
+      "fio": "Иванов Александр Васильевич",
+      "subject_id": "hum_s4_c2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "hum_s4_c2__odd",
+      "name": "Основы филологии / нечётный набор",
+      "fio": "Иванов Андрей Викторович",
+      "subject_id": "hum_s4_c2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s5_c1__even",
+      "name": "Академическое письмо / чётный набор",
+      "fio": "Иванова Анастасия Артёмовна",
+      "subject_id": "hum_s5_c1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s5_c1__odd",
+      "name": "Академическое письмо / нечётный набор",
+      "fio": "Иванов Александр Фёдорович",
+      "subject_id": "hum_s5_c1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "hum_s6_c1__even",
+      "name": "Теория коммуникации / чётный набор",
+      "fio": "Иванов Андрей Сергеевич",
+      "subject_id": "hum_s6_c1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s6_c1__odd",
+      "name": "Теория коммуникации / нечётный набор",
+      "fio": "Иванов Александр Максимович",
+      "subject_id": "hum_s6_c1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s7_c1__even",
+      "name": "Методика преподавания / чётный набор",
+      "fio": "Иванова Анна Сергеевна",
+      "subject_id": "hum_s7_c1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "hum_s7_c1__odd",
+      "name": "Методика преподавания / нечётный набор",
+      "fio": "Иванова Валентина Андреевна",
+      "subject_id": "hum_s7_c1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "hum_s8_c1__even",
+      "name": "Научно-исследовательский семинар / чётный набор",
+      "fio": "Иванов Вадим Юрьевич",
+      "subject_id": "hum_s8_c1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "hum_s8_c1__odd",
+      "name": "Научно-исследовательский семинар / нечётный набор",
+      "fio": "Иванова Галина Алексеевна",
+      "subject_id": "hum_s8_c1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_comp_s5_a1__even",
+      "name": "Компьютерная лингвистика, семестр 5, модуль 1 / чётный набор",
+      "fio": "Иванова Валентина Николаевна",
+      "subject_id": "ling_comp_s5_a1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_comp_s5_a1__odd",
+      "name": "Компьютерная лингвистика, семестр 5, модуль 1 / нечётный набор",
+      "fio": "Иванова Виктория Максимовна",
+      "subject_id": "ling_comp_s5_a1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_comp_s5_a2__even",
+      "name": "Компьютерная лингвистика, семестр 5, модуль 2 / чётный набор",
+      "fio": "Иванова Виктория Ивановна",
+      "subject_id": "ling_comp_s5_a2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_comp_s5_a2__odd",
+      "name": "Компьютерная лингвистика, семестр 5, модуль 2 / нечётный набор",
+      "fio": "Иванов Борис Николаевич",
+      "subject_id": "ling_comp_s5_a2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_comp_s6_a1__even",
+      "name": "Компьютерная лингвистика, семестр 6, модуль 1 / чётный набор",
+      "fio": "Иванов Борис Борисович",
+      "subject_id": "ling_comp_s6_a1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_comp_s6_a1__odd",
+      "name": "Компьютерная лингвистика, семестр 6, модуль 1 / нечётный набор",
+      "fio": "Иванов Александр Кириллович",
+      "subject_id": "ling_comp_s6_a1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_comp_s6_a2__even",
+      "name": "Компьютерная лингвистика, семестр 6, модуль 2 / чётный набор",
+      "fio": "Иванов Артём Павлович",
+      "subject_id": "ling_comp_s6_a2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_comp_s6_a2__odd",
+      "name": "Компьютерная лингвистика, семестр 6, модуль 2 / нечётный набор",
+      "fio": "Иванова Вера Алексеевна",
+      "subject_id": "ling_comp_s6_a2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_comp_s7_a1__even",
+      "name": "Компьютерная лингвистика, семестр 7, модуль 1 / чётный набор",
+      "fio": "Иванов Вадим Петрович",
+      "subject_id": "ling_comp_s7_a1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_comp_s7_a1__odd",
+      "name": "Компьютерная лингвистика, семестр 7, модуль 1 / нечётный набор",
+      "fio": "Иванов Артём Ярославович",
+      "subject_id": "ling_comp_s7_a1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_comp_s7_a2__even",
+      "name": "Компьютерная лингвистика, семестр 7, модуль 2 / чётный набор",
+      "fio": "Иванов Алексей Владимирович",
+      "subject_id": "ling_comp_s7_a2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_comp_s7_a2__odd",
+      "name": "Компьютерная лингвистика, семестр 7, модуль 2 / нечётный набор",
+      "fio": "Иванова Алина Ярославовна",
+      "subject_id": "ling_comp_s7_a2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_comp_s8_a1__even",
+      "name": "Компьютерная лингвистика, семестр 8, модуль 1 / чётный набор",
+      "fio": "Иванова Анна Павловна",
+      "subject_id": "ling_comp_s8_a1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_comp_s8_a1__odd",
+      "name": "Компьютерная лингвистика, семестр 8, модуль 1 / нечётный набор",
+      "fio": "Иванов Борис Фёдорович",
+      "subject_id": "ling_comp_s8_a1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_comp_s8_a2__even",
+      "name": "Компьютерная лингвистика, семестр 8, модуль 2 / чётный набор",
+      "fio": "Иванова Виктория Юрьевна",
+      "subject_id": "ling_comp_s8_a2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_comp_s8_a2__odd",
+      "name": "Компьютерная лингвистика, семестр 8, модуль 2 / нечётный набор",
+      "fio": "Иванова Галина Артёмовна",
+      "subject_id": "ling_comp_s8_a2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s1_p1__even",
+      "name": "Прикладная лингвистика, семестр 1, профильный 1 / чётный набор",
+      "fio": "Иванов Вадим Александрович",
+      "subject_id": "ling_s1_p1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_s1_p1__odd",
+      "name": "Прикладная лингвистика, семестр 1, профильный 1 / нечётный набор",
+      "fio": "Иванова Анна Петровна",
+      "subject_id": "ling_s1_p1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_s1_p2__even",
+      "name": "Прикладная лингвистика, семестр 1, профильный 2 / чётный набор",
+      "fio": "Иванов Борис Артёмович",
+      "subject_id": "ling_s1_p2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s1_p2__odd",
+      "name": "Прикладная лингвистика, семестр 1, профильный 2 / нечётный набор",
+      "fio": "Иванов Вадим Ярославович",
+      "subject_id": "ling_s1_p2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s1_p3__even",
+      "name": "Прикладная лингвистика, семестр 1, профильный 3 / чётный набор",
+      "fio": "Иванов Борис Дмитриевич",
+      "subject_id": "ling_s1_p3",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_s1_p3__odd",
+      "name": "Прикладная лингвистика, семестр 1, профильный 3 / нечётный набор",
+      "fio": "Иванов Артём Дмитриевич",
+      "subject_id": "ling_s1_p3",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s1_p4__even",
+      "name": "Прикладная лингвистика, семестр 1, профильный 4 / чётный набор",
+      "fio": "Иванов Вадим Михайлович",
+      "subject_id": "ling_s1_p4",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s1_p4__odd",
+      "name": "Прикладная лингвистика, семестр 1, профильный 4 / нечётный набор",
+      "fio": "Иванов Андрей Борисович",
+      "subject_id": "ling_s1_p4",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_s2_p1__even",
+      "name": "Прикладная лингвистика, семестр 2, профильный 1 / чётный набор",
+      "fio": "Иванов Алексей Николаевич",
+      "subject_id": "ling_s2_p1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s2_p1__odd",
+      "name": "Прикладная лингвистика, семестр 2, профильный 1 / нечётный набор",
+      "fio": "Иванов Борис Алексеевич",
+      "subject_id": "ling_s2_p1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s2_p2__even",
+      "name": "Прикладная лингвистика, семестр 2, профильный 2 / чётный набор",
+      "fio": "Иванова Валентина Кирилловна",
+      "subject_id": "ling_s2_p2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_s2_p2__odd",
+      "name": "Прикладная лингвистика, семестр 2, профильный 2 / нечётный набор",
+      "fio": "Иванова Алина Ивановна",
+      "subject_id": "ling_s2_p2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_s2_p3__even",
+      "name": "Прикладная лингвистика, семестр 2, профильный 3 / чётный набор",
+      "fio": "Иванова Алина Павловна",
+      "subject_id": "ling_s2_p3",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s2_p3__odd",
+      "name": "Прикладная лингвистика, семестр 2, профильный 3 / нечётный набор",
+      "fio": "Иванов Алексей Александрович",
+      "subject_id": "ling_s2_p3",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s2_p4__even",
+      "name": "Прикладная лингвистика, семестр 2, профильный 4 / чётный набор",
+      "fio": "Иванов Артём Иванович",
+      "subject_id": "ling_s2_p4",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_s2_p4__odd",
+      "name": "Прикладная лингвистика, семестр 2, профильный 4 / нечётный набор",
+      "fio": "Иванов Артём Юрьевич",
+      "subject_id": "ling_s2_p4",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s3_p1__even",
+      "name": "Прикладная лингвистика, семестр 3, профильный 1 / чётный набор",
+      "fio": "Иванова Алина Юрьевна",
+      "subject_id": "ling_s3_p1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s3_p1__odd",
+      "name": "Прикладная лингвистика, семестр 3, профильный 1 / нечётный набор",
+      "fio": "Иванова Вера Павловна",
+      "subject_id": "ling_s3_p1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_s3_p2__even",
+      "name": "Прикладная лингвистика, семестр 3, профильный 2 / чётный набор",
+      "fio": "Иванова Виктория Сергеевна",
+      "subject_id": "ling_s3_p2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s3_p2__odd",
+      "name": "Прикладная лингвистика, семестр 3, профильный 2 / нечётный набор",
+      "fio": "Иванова Анастасия Павловна",
+      "subject_id": "ling_s3_p2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s3_p3__even",
+      "name": "Прикладная лингвистика, семестр 3, профильный 3 / чётный набор",
+      "fio": "Иванов Андрей Алексеевич",
+      "subject_id": "ling_s3_p3",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_s3_p3__odd",
+      "name": "Прикладная лингвистика, семестр 3, профильный 3 / нечётный набор",
+      "fio": "Иванов Артём Борисович",
+      "subject_id": "ling_s3_p3",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_s3_p4__even",
+      "name": "Прикладная лингвистика, семестр 3, профильный 4 / чётный набор",
+      "fio": "Иванова Алина Дмитриевна",
+      "subject_id": "ling_s3_p4",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s3_p4__odd",
+      "name": "Прикладная лингвистика, семестр 3, профильный 4 / нечётный набор",
+      "fio": "Иванов Александр Григорьевич",
+      "subject_id": "ling_s3_p4",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s4_p1__even",
+      "name": "Прикладная лингвистика, семестр 4, профильный 1 / чётный набор",
+      "fio": "Иванова Алина Кирилловна",
+      "subject_id": "ling_s4_p1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_s4_p1__odd",
+      "name": "Прикладная лингвистика, семестр 4, профильный 1 / нечётный набор",
+      "fio": "Иванова Анастасия Алексеевна",
+      "subject_id": "ling_s4_p1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s4_p2__even",
+      "name": "Прикладная лингвистика, семестр 4, профильный 2 / чётный набор",
+      "fio": "Иванов Алексей Андреевич",
+      "subject_id": "ling_s4_p2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s4_p2__odd",
+      "name": "Прикладная лингвистика, семестр 4, профильный 2 / нечётный набор",
+      "fio": "Иванова Анна Андреевна",
+      "subject_id": "ling_s4_p2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_s4_p3__even",
+      "name": "Прикладная лингвистика, семестр 4, профильный 3 / чётный набор",
+      "fio": "Иванов Вадим Викторович",
+      "subject_id": "ling_s4_p3",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s4_p3__odd",
+      "name": "Прикладная лингвистика, семестр 4, профильный 3 / нечётный набор",
+      "fio": "Иванова Анна Денисовна",
+      "subject_id": "ling_s4_p3",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s4_p4__even",
+      "name": "Прикладная лингвистика, семестр 4, профильный 4 / чётный набор",
+      "fio": "Иванов Василий Артёмович",
+      "subject_id": "ling_s4_p4",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_s4_p4__odd",
+      "name": "Прикладная лингвистика, семестр 4, профильный 4 / нечётный набор",
+      "fio": "Иванова Виктория Викторовна",
+      "subject_id": "ling_s4_p4",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_s5_h1__even",
+      "name": "Прикладная лингвистика, семестр 5, общий профиль 1 / чётный набор",
+      "fio": "Иванов Александр Викторович",
+      "subject_id": "ling_s5_h1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s5_h1__odd",
+      "name": "Прикладная лингвистика, семестр 5, общий профиль 1 / нечётный набор",
+      "fio": "Иванова Виктория Андреевна",
+      "subject_id": "ling_s5_h1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s5_h2__even",
+      "name": "Прикладная лингвистика, семестр 5, общий профиль 2 / чётный набор",
+      "fio": "Иванова Вера Евгеньевна",
+      "subject_id": "ling_s5_h2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_s5_h2__odd",
+      "name": "Прикладная лингвистика, семестр 5, общий профиль 2 / нечётный набор",
+      "fio": "Иванова Анастасия Викторовна",
+      "subject_id": "ling_s5_h2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s6_h1__even",
+      "name": "Прикладная лингвистика, семестр 6, общий профиль 1 / чётный набор",
+      "fio": "Иванова Валентина Петровна",
+      "subject_id": "ling_s6_h1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s6_h1__odd",
+      "name": "Прикладная лингвистика, семестр 6, общий профиль 1 / нечётный набор",
+      "fio": "Иванов Артём Денисович",
+      "subject_id": "ling_s6_h1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_s6_h2__even",
+      "name": "Прикладная лингвистика, семестр 6, общий профиль 2 / чётный набор",
+      "fio": "Иванова Валентина Сергеевна",
+      "subject_id": "ling_s6_h2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s6_h2__odd",
+      "name": "Прикладная лингвистика, семестр 6, общий профиль 2 / нечётный набор",
+      "fio": "Иванов Андрей Александрович",
+      "subject_id": "ling_s6_h2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s7_h1__even",
+      "name": "Прикладная лингвистика, семестр 7, общий профиль 1 / чётный набор",
+      "fio": "Иванова Вера Григорьевна",
+      "subject_id": "ling_s7_h1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_s7_h1__odd",
+      "name": "Прикладная лингвистика, семестр 7, общий профиль 1 / нечётный набор",
+      "fio": "Иванова Вера Владимировна",
+      "subject_id": "ling_s7_h1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_s7_h2__even",
+      "name": "Прикладная лингвистика, семестр 7, общий профиль 2 / чётный набор",
+      "fio": "Иванова Алина Андреевна",
+      "subject_id": "ling_s7_h2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s7_h2__odd",
+      "name": "Прикладная лингвистика, семестр 7, общий профиль 2 / нечётный набор",
+      "fio": "Иванова Алина Петровна",
+      "subject_id": "ling_s7_h2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s8_h1__even",
+      "name": "Прикладная лингвистика, семестр 8, общий профиль 1 / чётный набор",
+      "fio": "Иванов Борис Иванович",
+      "subject_id": "ling_s8_h1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_s8_h1__odd",
+      "name": "Прикладная лингвистика, семестр 8, общий профиль 1 / нечётный набор",
+      "fio": "Иванов Александр Алексеевич",
+      "subject_id": "ling_s8_h1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s8_h2__even",
+      "name": "Прикладная лингвистика, семестр 8, общий профиль 2 / чётный набор",
+      "fio": "Иванова Виктория Петровна",
+      "subject_id": "ling_s8_h2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_s8_h2__odd",
+      "name": "Прикладная лингвистика, семестр 8, общий профиль 2 / нечётный набор",
+      "fio": "Иванов Артём Евгеньевич",
+      "subject_id": "ling_s8_h2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_trans_s5_a1__even",
+      "name": "Перевод и межкультурная коммуникация, семестр 5, модуль 1 / чётный набор",
+      "fio": "Иванов Василий Васильевич",
+      "subject_id": "ling_trans_s5_a1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_trans_s5_a1__odd",
+      "name": "Перевод и межкультурная коммуникация, семестр 5, модуль 1 / нечётный набор",
+      "fio": "Иванов Андрей Юрьевич",
+      "subject_id": "ling_trans_s5_a1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_trans_s5_a2__even",
+      "name": "Перевод и межкультурная коммуникация, семестр 5, модуль 2 / чётный набор",
+      "fio": "Иванов Вадим Андреевич",
+      "subject_id": "ling_trans_s5_a2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_trans_s5_a2__odd",
+      "name": "Перевод и межкультурная коммуникация, семестр 5, модуль 2 / нечётный набор",
+      "fio": "Иванов Андрей Григорьевич",
+      "subject_id": "ling_trans_s5_a2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_trans_s6_a1__even",
+      "name": "Перевод и межкультурная коммуникация, семестр 6, модуль 1 / чётный набор",
+      "fio": "Иванова Анастасия Васильевна",
+      "subject_id": "ling_trans_s6_a1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_trans_s6_a1__odd",
+      "name": "Перевод и межкультурная коммуникация, семестр 6, модуль 1 / нечётный набор",
+      "fio": "Иванова Анастасия Фёдоровна",
+      "subject_id": "ling_trans_s6_a1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_trans_s6_a2__even",
+      "name": "Перевод и межкультурная коммуникация, семестр 6, модуль 2 / чётный набор",
+      "fio": "Иванов Алексей Романович",
+      "subject_id": "ling_trans_s6_a2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_trans_s6_a2__odd",
+      "name": "Перевод и межкультурная коммуникация, семестр 6, модуль 2 / нечётный набор",
+      "fio": "Иванова Алина Григорьевна",
+      "subject_id": "ling_trans_s6_a2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_trans_s7_a1__even",
+      "name": "Перевод и межкультурная коммуникация, семестр 7, модуль 1 / чётный набор",
+      "fio": "Иванов Василий Викторович",
+      "subject_id": "ling_trans_s7_a1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_trans_s7_a1__odd",
+      "name": "Перевод и межкультурная коммуникация, семестр 7, модуль 1 / нечётный набор",
+      "fio": "Иванова Вера Сергеевна",
+      "subject_id": "ling_trans_s7_a1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_trans_s7_a2__even",
+      "name": "Перевод и межкультурная коммуникация, семестр 7, модуль 2 / чётный набор",
+      "fio": "Иванов Вадим Сергеевич",
+      "subject_id": "ling_trans_s7_a2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_trans_s7_a2__odd",
+      "name": "Перевод и межкультурная коммуникация, семестр 7, модуль 2 / нечётный набор",
+      "fio": "Иванова Анастасия Романовна",
+      "subject_id": "ling_trans_s7_a2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_trans_s8_a1__even",
+      "name": "Перевод и межкультурная коммуникация, семестр 8, модуль 1 / чётный набор",
+      "fio": "Иванова Галина Борисовна",
+      "subject_id": "ling_trans_s8_a1",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "harsh"
+    },
+    {
+      "id": "ling_trans_s8_a1__odd",
+      "name": "Перевод и межкультурная коммуникация, семестр 8, модуль 1 / нечётный набор",
+      "fio": "Иванов Александр Михайлович",
+      "subject_id": "ling_trans_s8_a1",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "generous"
+    },
+    {
+      "id": "ling_trans_s8_a2__even",
+      "name": "Перевод и межкультурная коммуникация, семестр 8, модуль 2 / чётный набор",
+      "fio": "Иванова Алина Борисовна",
+      "subject_id": "ling_trans_s8_a2",
+      "institute_id": "hum",
+      "parity": "even",
+      "kind": "normal"
+    },
+    {
+      "id": "ling_trans_s8_a2__odd",
+      "name": "Перевод и межкультурная коммуникация, семестр 8, модуль 2 / нечётный набор",
+      "fio": "Иванова Анастасия Борисовна",
+      "subject_id": "ling_trans_s8_a2",
+      "institute_id": "hum",
+      "parity": "odd",
+      "kind": "normal"
+    }
+  ]
+}

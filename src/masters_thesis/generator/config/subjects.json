@@ -1,0 +1,946 @@
+{
+  "subjects": [
+    {
+      "id": "russian",
+      "name": "Русский язык",
+      "institute_id": null,
+      "role": "ege"
+    },
+    {
+      "id": "math",
+      "name": "Математика",
+      "institute_id": null,
+      "role": "ege"
+    },
+    {
+      "id": "informatics",
+      "name": "Информатика",
+      "institute_id": null,
+      "role": "ege"
+    },
+    {
+      "id": "history",
+      "name": "История",
+      "institute_id": null,
+      "role": "ege"
+    },
+    {
+      "id": "literature",
+      "name": "Литература",
+      "institute_id": null,
+      "role": "ege"
+    },
+    {
+      "id": "cs_s1_c1",
+      "name": "История",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s1_c2",
+      "name": "Иностранный язык",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s2_c1",
+      "name": "Философия",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s2_c2",
+      "name": "Правоведение",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s3_c1",
+      "name": "Экономика",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s3_c2",
+      "name": "Культурология",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s4_c1",
+      "name": "Социология",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s4_c2",
+      "name": "Экология",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s5_c1",
+      "name": "Деловой иностранный язык",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s6_c1",
+      "name": "Межкультурная коммуникация",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s7_c1",
+      "name": "Основы проектной деятельности",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "cs_s8_c1",
+      "name": "Профессиональная этика",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "hum_s1_c1",
+      "name": "История мировой культуры",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s1_c2",
+      "name": "Латинский язык",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s2_c1",
+      "name": "Философия языка",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s2_c2",
+      "name": "Античная литература",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s3_c1",
+      "name": "Введение в языкознание",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s3_c2",
+      "name": "Риторика",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s4_c1",
+      "name": "Мировая художественная культура",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s4_c2",
+      "name": "Основы филологии",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s5_c1",
+      "name": "Академическое письмо",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s6_c1",
+      "name": "Теория коммуникации",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s7_c1",
+      "name": "Методика преподавания",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "hum_s8_c1",
+      "name": "Научно-исследовательский семинар",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s1_p1",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s1_p2",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s1_p3",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 3",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s1_p4",
+      "name": "Прикладная математика и информатика, семестр 1, профильный 4",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s2_p1",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s2_p2",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s2_p3",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 3",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s2_p4",
+      "name": "Прикладная математика и информатика, семестр 2, профильный 4",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s3_p1",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s3_p2",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s3_p3",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 3",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s3_p4",
+      "name": "Прикладная математика и информатика, семестр 3, профильный 4",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s4_p1",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s4_p2",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s4_p3",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 3",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s4_p4",
+      "name": "Прикладная математика и информатика, семестр 4, профильный 4",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s5_h1",
+      "name": "Прикладная математика и информатика, семестр 5, общий профиль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s5_h2",
+      "name": "Прикладная математика и информатика, семестр 5, общий профиль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_sys_s5_a1",
+      "name": "Системное программирование, семестр 5, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_sys_s5_a2",
+      "name": "Системное программирование, семестр 5, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_ml_s5_a1",
+      "name": "Машинное обучение, семестр 5, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_ml_s5_a2",
+      "name": "Машинное обучение, семестр 5, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_theory_s5_a1",
+      "name": "Теоретическая информатика, семестр 5, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_theory_s5_a2",
+      "name": "Теоретическая информатика, семестр 5, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s6_h1",
+      "name": "Прикладная математика и информатика, семестр 6, общий профиль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s6_h2",
+      "name": "Прикладная математика и информатика, семестр 6, общий профиль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_sys_s6_a1",
+      "name": "Системное программирование, семестр 6, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_sys_s6_a2",
+      "name": "Системное программирование, семестр 6, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_ml_s6_a1",
+      "name": "Машинное обучение, семестр 6, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_ml_s6_a2",
+      "name": "Машинное обучение, семестр 6, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_theory_s6_a1",
+      "name": "Теоретическая информатика, семестр 6, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_theory_s6_a2",
+      "name": "Теоретическая информатика, семестр 6, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s7_h1",
+      "name": "Прикладная математика и информатика, семестр 7, общий профиль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s7_h2",
+      "name": "Прикладная математика и информатика, семестр 7, общий профиль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_sys_s7_a1",
+      "name": "Системное программирование, семестр 7, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_sys_s7_a2",
+      "name": "Системное программирование, семестр 7, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_ml_s7_a1",
+      "name": "Машинное обучение, семестр 7, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_ml_s7_a2",
+      "name": "Машинное обучение, семестр 7, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_theory_s7_a1",
+      "name": "Теоретическая информатика, семестр 7, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_theory_s7_a2",
+      "name": "Теоретическая информатика, семестр 7, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s8_h1",
+      "name": "Прикладная математика и информатика, семестр 8, общий профиль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_s8_h2",
+      "name": "Прикладная математика и информатика, семестр 8, общий профиль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_sys_s8_a1",
+      "name": "Системное программирование, семестр 8, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_sys_s8_a2",
+      "name": "Системное программирование, семестр 8, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_ml_s8_a1",
+      "name": "Машинное обучение, семестр 8, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_ml_s8_a2",
+      "name": "Машинное обучение, семестр 8, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_theory_s8_a1",
+      "name": "Теоретическая информатика, семестр 8, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "pmi_theory_s8_a2",
+      "name": "Теоретическая информатика, семестр 8, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s1_p1",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s1_p2",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s1_p3",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 3",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s1_p4",
+      "name": "Информатика и вычислительная техника, семестр 1, профильный 4",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s2_p1",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s2_p2",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s2_p3",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 3",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s2_p4",
+      "name": "Информатика и вычислительная техника, семестр 2, профильный 4",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s3_p1",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s3_p2",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s3_p3",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 3",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s3_p4",
+      "name": "Информатика и вычислительная техника, семестр 3, профильный 4",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s4_p1",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s4_p2",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s4_p3",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 3",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s4_p4",
+      "name": "Информатика и вычислительная техника, семестр 4, профильный 4",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s5_h1",
+      "name": "Информатика и вычислительная техника, семестр 5, общий профиль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s5_h2",
+      "name": "Информатика и вычислительная техника, семестр 5, общий профиль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_se_s5_a1",
+      "name": "Программная инженерия, семестр 5, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_se_s5_a2",
+      "name": "Программная инженерия, семестр 5, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_csys_s5_a1",
+      "name": "Вычислительные системы, семестр 5, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_csys_s5_a2",
+      "name": "Вычислительные системы, семестр 5, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s6_h1",
+      "name": "Информатика и вычислительная техника, семестр 6, общий профиль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s6_h2",
+      "name": "Информатика и вычислительная техника, семестр 6, общий профиль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_se_s6_a1",
+      "name": "Программная инженерия, семестр 6, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_se_s6_a2",
+      "name": "Программная инженерия, семестр 6, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_csys_s6_a1",
+      "name": "Вычислительные системы, семестр 6, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_csys_s6_a2",
+      "name": "Вычислительные системы, семестр 6, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s7_h1",
+      "name": "Информатика и вычислительная техника, семестр 7, общий профиль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s7_h2",
+      "name": "Информатика и вычислительная техника, семестр 7, общий профиль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_se_s7_a1",
+      "name": "Программная инженерия, семестр 7, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_se_s7_a2",
+      "name": "Программная инженерия, семестр 7, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_csys_s7_a1",
+      "name": "Вычислительные системы, семестр 7, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_csys_s7_a2",
+      "name": "Вычислительные системы, семестр 7, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s8_h1",
+      "name": "Информатика и вычислительная техника, семестр 8, общий профиль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_s8_h2",
+      "name": "Информатика и вычислительная техника, семестр 8, общий профиль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_se_s8_a1",
+      "name": "Программная инженерия, семестр 8, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_se_s8_a2",
+      "name": "Программная инженерия, семестр 8, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_csys_s8_a1",
+      "name": "Вычислительные системы, семестр 8, модуль 1",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ivt_csys_s8_a2",
+      "name": "Вычислительные системы, семестр 8, модуль 2",
+      "institute_id": "cs",
+      "role": "course"
+    },
+    {
+      "id": "ling_s1_p1",
+      "name": "Прикладная лингвистика, семестр 1, профильный 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s1_p2",
+      "name": "Прикладная лингвистика, семестр 1, профильный 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s1_p3",
+      "name": "Прикладная лингвистика, семестр 1, профильный 3",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s1_p4",
+      "name": "Прикладная лингвистика, семестр 1, профильный 4",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s2_p1",
+      "name": "Прикладная лингвистика, семестр 2, профильный 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s2_p2",
+      "name": "Прикладная лингвистика, семестр 2, профильный 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s2_p3",
+      "name": "Прикладная лингвистика, семестр 2, профильный 3",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s2_p4",
+      "name": "Прикладная лингвистика, семестр 2, профильный 4",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s3_p1",
+      "name": "Прикладная лингвистика, семестр 3, профильный 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s3_p2",
+      "name": "Прикладная лингвистика, семестр 3, профильный 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s3_p3",
+      "name": "Прикладная лингвистика, семестр 3, профильный 3",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s3_p4",
+      "name": "Прикладная лингвистика, семестр 3, профильный 4",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s4_p1",
+      "name": "Прикладная лингвистика, семестр 4, профильный 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s4_p2",
+      "name": "Прикладная лингвистика, семестр 4, профильный 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s4_p3",
+      "name": "Прикладная лингвистика, семестр 4, профильный 3",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s4_p4",
+      "name": "Прикладная лингвистика, семестр 4, профильный 4",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s5_h1",
+      "name": "Прикладная лингвистика, семестр 5, общий профиль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s5_h2",
+      "name": "Прикладная лингвистика, семестр 5, общий профиль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_comp_s5_a1",
+      "name": "Компьютерная лингвистика, семестр 5, модуль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_comp_s5_a2",
+      "name": "Компьютерная лингвистика, семестр 5, модуль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_trans_s5_a1",
+      "name": "Перевод и межкультурная коммуникация, семестр 5, модуль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_trans_s5_a2",
+      "name": "Перевод и межкультурная коммуникация, семестр 5, модуль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s6_h1",
+      "name": "Прикладная лингвистика, семестр 6, общий профиль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s6_h2",
+      "name": "Прикладная лингвистика, семестр 6, общий профиль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_comp_s6_a1",
+      "name": "Компьютерная лингвистика, семестр 6, модуль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_comp_s6_a2",
+      "name": "Компьютерная лингвистика, семестр 6, модуль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_trans_s6_a1",
+      "name": "Перевод и межкультурная коммуникация, семестр 6, модуль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_trans_s6_a2",
+      "name": "Перевод и межкультурная коммуникация, семестр 6, модуль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s7_h1",
+      "name": "Прикладная лингвистика, семестр 7, общий профиль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s7_h2",
+      "name": "Прикладная лингвистика, семестр 7, общий профиль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_comp_s7_a1",
+      "name": "Компьютерная лингвистика, семестр 7, модуль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_comp_s7_a2",
+      "name": "Компьютерная лингвистика, семестр 7, модуль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_trans_s7_a1",
+      "name": "Перевод и межкультурная коммуникация, семестр 7, модуль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_trans_s7_a2",
+      "name": "Перевод и межкультурная коммуникация, семестр 7, модуль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s8_h1",
+      "name": "Прикладная лингвистика, семестр 8, общий профиль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_s8_h2",
+      "name": "Прикладная лингвистика, семестр 8, общий профиль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_comp_s8_a1",
+      "name": "Компьютерная лингвистика, семестр 8, модуль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_comp_s8_a2",
+      "name": "Компьютерная лингвистика, семестр 8, модуль 2",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_trans_s8_a1",
+      "name": "Перевод и межкультурная коммуникация, семестр 8, модуль 1",
+      "institute_id": "hum",
+      "role": "course"
+    },
+    {
+      "id": "ling_trans_s8_a2",
+      "name": "Перевод и межкультурная коммуникация, семестр 8, модуль 2",
+      "institute_id": "hum",
+      "role": "course"
+    }
+  ]
+}

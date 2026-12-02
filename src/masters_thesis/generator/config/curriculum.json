@@ -1,0 +1,428 @@
+{
+  "plans": {
+    "pmi": {
+      "semesters": [
+        {
+          "semester": 1,
+          "profile": [
+            "pmi_s1_p1",
+            "pmi_s1_p2",
+            "pmi_s1_p3",
+            "pmi_s1_p4"
+          ],
+          "common": [
+            "cs_s1_c1",
+            "cs_s1_c2"
+          ]
+        },
+        {
+          "semester": 2,
+          "profile": [
+            "pmi_s2_p1",
+            "pmi_s2_p2",
+            "pmi_s2_p3",
+            "pmi_s2_p4"
+          ],
+          "common": [
+            "cs_s2_c1",
+            "cs_s2_c2"
+          ]
+        },
+        {
+          "semester": 3,
+          "profile": [
+            "pmi_s3_p1",
+            "pmi_s3_p2",
+            "pmi_s3_p3",
+            "pmi_s3_p4"
+          ],
+          "common": [
+            "cs_s3_c1",
+            "cs_s3_c2"
+          ]
+        },
+        {
+          "semester": 4,
+          "profile": [
+            "pmi_s4_p1",
+            "pmi_s4_p2",
+            "pmi_s4_p3",
+            "pmi_s4_p4"
+          ],
+          "common": [
+            "cs_s4_c1",
+            "cs_s4_c2"
+          ]
+        },
+        {
+          "semester": 5,
+          "shared_profile": [
+            "pmi_s5_h1",
+            "pmi_s5_h2"
+          ],
+          "common": [
+            "cs_s5_c1"
+          ],
+          "specialization_profile": {
+            "pmi_sys": [
+              "pmi_sys_s5_a1",
+              "pmi_sys_s5_a2"
+            ],
+            "pmi_ml": [
+              "pmi_ml_s5_a1",
+              "pmi_ml_s5_a2"
+            ],
+            "pmi_theory": [
+              "pmi_theory_s5_a1",
+              "pmi_theory_s5_a2"
+            ]
+          }
+        },
+        {
+          "semester": 6,
+          "shared_profile": [
+            "pmi_s6_h1",
+            "pmi_s6_h2"
+          ],
+          "common": [
+            "cs_s6_c1"
+          ],
+          "specialization_profile": {
+            "pmi_sys": [
+              "pmi_sys_s6_a1",
+              "pmi_sys_s6_a2"
+            ],
+            "pmi_ml": [
+              "pmi_ml_s6_a1",
+              "pmi_ml_s6_a2"
+            ],
+            "pmi_theory": [
+              "pmi_theory_s6_a1",
+              "pmi_theory_s6_a2"
+            ]
+          }
+        },
+        {
+          "semester": 7,
+          "shared_profile": [
+            "pmi_s7_h1",
+            "pmi_s7_h2"
+          ],
+          "common": [
+            "cs_s7_c1"
+          ],
+          "specialization_profile": {
+            "pmi_sys": [
+              "pmi_sys_s7_a1",
+              "pmi_sys_s7_a2"
+            ],
+            "pmi_ml": [
+              "pmi_ml_s7_a1",
+              "pmi_ml_s7_a2"
+            ],
+            "pmi_theory": [
+              "pmi_theory_s7_a1",
+              "pmi_theory_s7_a2"
+            ]
+          }
+        },
+        {
+          "semester": 8,
+          "shared_profile": [
+            "pmi_s8_h1",
+            "pmi_s8_h2"
+          ],
+          "common": [
+            "cs_s8_c1"
+          ],
+          "specialization_profile": {
+            "pmi_sys": [
+              "pmi_sys_s8_a1",
+              "pmi_sys_s8_a2"
+            ],
+            "pmi_ml": [
+              "pmi_ml_s8_a1",
+              "pmi_ml_s8_a2"
+            ],
+            "pmi_theory": [
+              "pmi_theory_s8_a1",
+              "pmi_theory_s8_a2"
+            ]
+          }
+        }
+      ]
+    },
+    "ivt": {
+      "semesters": [
+        {
+          "semester": 1,
+          "profile": [
+            "ivt_s1_p1",
+            "ivt_s1_p2",
+            "ivt_s1_p3",
+            "ivt_s1_p4"
+          ],
+          "common": [
+            "cs_s1_c1",
+            "cs_s1_c2"
+          ]
+        },
+        {
+          "semester": 2,
+          "profile": [
+            "ivt_s2_p1",
+            "ivt_s2_p2",
+            "ivt_s2_p3",
+            "ivt_s2_p4"
+          ],
+          "common": [
+            "cs_s2_c1",
+            "cs_s2_c2"
+          ]
+        },
+        {
+          "semester": 3,
+          "profile": [
+            "ivt_s3_p1",
+            "ivt_s3_p2",
+            "ivt_s3_p3",
+            "ivt_s3_p4"
+          ],
+          "common": [
+            "cs_s3_c1",
+            "cs_s3_c2"
+          ]
+        },
+        {
+          "semester": 4,
+          "profile": [
+            "ivt_s4_p1",
+            "ivt_s4_p2",
+            "ivt_s4_p3",
+            "ivt_s4_p4"
+          ],
+          "common": [
+            "cs_s4_c1",
+            "cs_s4_c2"
+          ]
+        },
+        {
+          "semester": 5,
+          "shared_profile": [
+            "ivt_s5_h1",
+            "ivt_s5_h2"
+          ],
+          "common": [
+            "cs_s5_c1"
+          ],
+          "specialization_profile": {
+            "ivt_se": [
+              "ivt_se_s5_a1",
+              "ivt_se_s5_a2"
+            ],
+            "ivt_csys": [
+              "ivt_csys_s5_a1",
+              "ivt_csys_s5_a2"
+            ]
+          }
+        },
+        {
+          "semester": 6,
+          "shared_profile": [
+            "ivt_s6_h1",
+            "ivt_s6_h2"
+          ],
+          "common": [
+            "cs_s6_c1"
+          ],
+          "specialization_profile": {
+            "ivt_se": [
+              "ivt_se_s6_a1",
+              "ivt_se_s6_a2"
+            ],
+            "ivt_csys": [
+              "ivt_csys_s6_a1",
+              "ivt_csys_s6_a2"
+            ]
+          }
+        },
+        {
+          "semester": 7,
+          "shared_profile": [
+            "ivt_s7_h1",
+            "ivt_s7_h2"
+          ],
+          "common": [
+            "cs_s7_c1"
+          ],
+          "specialization_profile": {
+            "ivt_se": [
+              "ivt_se_s7_a1",
+              "ivt_se_s7_a2"
+            ],
+            "ivt_csys": [
+              "ivt_csys_s7_a1",
+              "ivt_csys_s7_a2"
+            ]
+          }
+        },
+        {
+          "semester": 8,
+          "shared_profile": [
+            "ivt_s8_h1",
+            "ivt_s8_h2"
+          ],
+          "common": [
+            "cs_s8_c1"
+          ],
+          "specialization_profile": {
+            "ivt_se": [
+              "ivt_se_s8_a1",
+              "ivt_se_s8_a2"
+            ],
+            "ivt_csys": [
+              "ivt_csys_s8_a1",
+              "ivt_csys_s8_a2"
+            ]
+          }
+        }
+      ]
+    },
+    "ling": {
+      "semesters": [
+        {
+          "semester": 1,
+          "profile": [
+            "ling_s1_p1",
+            "ling_s1_p2",
+            "ling_s1_p3",
+            "ling_s1_p4"
+          ],
+          "common": [
+            "hum_s1_c1",
+            "hum_s1_c2"
+          ]
+        },
+        {
+          "semester": 2,
+          "profile": [
+            "ling_s2_p1",
+            "ling_s2_p2",
+            "ling_s2_p3",
+            "ling_s2_p4"
+          ],
+          "common": [
+            "hum_s2_c1",
+            "hum_s2_c2"
+          ]
+        },
+        {
+          "semester": 3,
+          "profile": [
+            "ling_s3_p1",
+            "ling_s3_p2",
+            "ling_s3_p3",
+            "ling_s3_p4"
+          ],
+          "common": [
+            "hum_s3_c1",
+            "hum_s3_c2"
+          ]
+        },
+        {
+          "semester": 4,
+          "profile": [
+            "ling_s4_p1",
+            "ling_s4_p2",
+            "ling_s4_p3",
+            "ling_s4_p4"
+          ],
+          "common": [
+            "hum_s4_c1",
+            "hum_s4_c2"
+          ]
+        },
+        {
+          "semester": 5,
+          "shared_profile": [
+            "ling_s5_h1",
+            "ling_s5_h2"
+          ],
+          "common": [
+            "hum_s5_c1"
+          ],
+          "specialization_profile": {
+            "ling_comp": [
+              "ling_comp_s5_a1",
+              "ling_comp_s5_a2"
+            ],
+            "ling_trans": [
+              "ling_trans_s5_a1",
+              "ling_trans_s5_a2"
+            ]
+          }
+        },
+        {
+          "semester": 6,
+          "shared_profile": [
+            "ling_s6_h1",
+            "ling_s6_h2"
+          ],
+          "common": [
+            "hum_s6_c1"
+          ],
+          "specialization_profile": {
+            "ling_comp": [
+              "ling_comp_s6_a1",
+              "ling_comp_s6_a2"
+            ],
+            "ling_trans": [
+              "ling_trans_s6_a1",
+              "ling_trans_s6_a2"
+            ]
+          }
+        },
+        {
+          "semester": 7,
+          "shared_profile": [
+            "ling_s7_h1",
+            "ling_s7_h2"
+          ],
+          "common": [
+            "hum_s7_c1"
+          ],
+          "specialization_profile": {
+            "ling_comp": [
+              "ling_comp_s7_a1",
+              "ling_comp_s7_a2"
+            ],
+            "ling_trans": [
+              "ling_trans_s7_a1",
+              "ling_trans_s7_a2"
+            ]
+          }
+        },
+        {
+          "semester": 8,
+          "shared_profile": [
+            "ling_s8_h1",
+            "ling_s8_h2"
+          ],
+          "common": [
+            "hum_s8_c1"
+          ],
+          "specialization_profile": {
+            "ling_comp": [
+              "ling_comp_s8_a1",
+              "ling_comp_s8_a2"
+            ],
+            "ling_trans": [
+              "ling_trans_s8_a1",
+              "ling_trans_s8_a2"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

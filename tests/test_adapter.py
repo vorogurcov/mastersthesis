@@ -1,0 +1,173 @@
+import csv
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from masters_thesis.generator import (
+    ACADEMIC_LEAVE,
+    RISK_EXPULSION,
+    RISK_GRADUATION,
+    RISK_TRANSFER,
+    CatalogError,
+    load_world,
+    to_text,
+    write_train_csv,
+)
+from masters_thesis.generator.catalog import default_config_dir
+from masters_thesis.generator.models import (
+    EgeScore,
+    EnrollmentPayload,
+    Event,
+    GradePayload,
+    Latents,
+    Outcome,
+    SpecializationPayload,
+    Trajectory,
+    TransferPayload,
+)
+
+
+def trajectory(outcome: Outcome) -> Trajectory:
+    return Trajectory(
+        student_id=1,
+        events=(
+            Event(
+                time=0,
+                kind=2,
+                payload=EnrollmentPayload(
+                    direction_id="pmi",
+                    ege=(
+                        EgeScore("russian", 91),
+                        EgeScore("math", 85),
+                        EgeScore("informatics", 77),
+                    ),
+                    sex="f",
+                    age=18,
+                    region_id="spb",
+                ),
+            ),
+            Event(
+                time=120,
+                kind=1,
+                payload=GradePayload(
+                    subject_id="cs_s1_c1",
+                    teacher_id="cs_s1_c1__even",
+                    attempt=2,
+                    grade=4,
+                ),
+            ),
+            Event(
+                time=640,
+                kind=3,
+                payload=SpecializationPayload("pmi_sys"),
+            ),
+            Event(
+                time=700,
+                kind=4,
+                payload=TransferPayload(ACADEMIC_LEAVE),
+            ),
+            Event(
+                time=710,
+                kind=4,
+                payload=TransferPayload("ivt"),
+            ),
+        ),
+        outcome=outcome,
+        latents=Latents(
+            situation_type=1,
+            ability=0.5,
+            group_id="pmi_g0",
+            cohort_year=2020,
+        ),
+    )
+
+
+class AdapterTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.world = load_world()
+
+    def test_story_uses_the_template(self):
+        outcomes = (
+            (RISK_EXPULSION, 800, "БЫЛ ОТЧИСЛЕН В ДНЕ 800"),
+            (RISK_GRADUATION, 900, "УСПЕШНО ВЫПУСТИЛСЯ В ДНЕ 900"),
+            (RISK_TRANSFER, 1000, "ПЕРЕВЕЛСЯ В ДРУГОЙ УНИВЕРСИТЕТ В ДНЕ 1000"),
+        )
+        catalog = self.world.catalog
+        fio = catalog.teachers_by_id["cs_s1_c1__even"].fio
+        body = "\n".join(
+            (
+                "ДЕВУШКА ИЗ Санкт-Петербург ВОЗРАСТОМ 18 ЛЕТ ПОСТУПИЛ НА "
+                "Прикладная математика и информатика С ОЦЕНКАМИ ЕГЭ "
+                "91 БАЛЛОВ ПО Русский язык, 85 БАЛЛОВ ПО Математика, "
+                "77 БАЛЛОВ ПО Информатика В ДНЕ 0",
+                f"ПОЛУЧИЛ ПО ЭКЗАМЕНУ История ОЦЕНКУ 4 У ПРЕПОДАВАТЕЛЯ {fio} "
+                "В ДНЕ 120 ПОПЫТКА 2",
+                "ПОСТУПИЛ НА СПЕЦИАЛИЗАЦИЮ Системное программирование В ДНЕ 640",
+                "ПЕРЕВЕЛСЯ В АКАДЕМ В ДНЕ 700",
+                "ПЕРЕВЕЛСЯ НА НАПРАВЛЕНИЕ Информатика и вычислительная техника В ДНЕ 710",
+            )
+        )
+        for risk, time, ending in outcomes:
+            with self.subTest(risk=risk):
+                text = to_text(trajectory(Outcome(risk, time)), self.world)
+                self.assertEqual(text, f"{body}\n{ending}")
+                self.assertNotIn("СПИСОК ЗАЧИСЛЕНИЯ", text)
+                self.assertNotIn("ПОЛНЫЙ ТЕКСТ", text)
+
+    def test_train_csv_keeps_newlines_inside_the_text_cell(self):
+        student = trajectory(Outcome(RISK_EXPULSION, 800))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "train.csv"
+            write_train_csv([student], path, self.world)
+            with path.open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.reader(handle))
+        self.assertEqual(rows[0], ["student_id", "text"])
+        self.assertEqual(rows[1][0], "1")
+        self.assertEqual(rows[1][1], to_text(student, self.world))
+        self.assertIn("\n", rows[1][1])
+
+
+class TeacherFioTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.world = load_world()
+
+    def test_every_teacher_has_a_unique_three_word_fio(self):
+        teachers = list(self.world.catalog.teachers_by_id.values())
+        self.assertEqual(len(teachers), 304)
+        fios = [teacher.fio for teacher in teachers]
+        self.assertEqual(len(set(fios)), 304)
+        for teacher in teachers:
+            surname, _given, patronymic = teacher.fio.split()
+            self.assertRegex(teacher.fio, r"^[А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+$")
+            if patronymic.endswith("на"):
+                self.assertTrue(surname.endswith("а"))
+            else:
+                self.assertTrue(patronymic.endswith("вич"))
+                self.assertFalse(surname.endswith("а"))
+        groups = [
+            [teacher for teacher in teachers if teacher.kind == "harsh"],
+            [teacher for teacher in teachers if teacher.kind == "generous"],
+            [teacher for teacher in teachers if teacher.parity == "even"],
+            [teacher for teacher in teachers if teacher.parity == "odd"],
+        ]
+        for group in groups:
+            genders = {
+                "f" if teacher.fio.split()[2].endswith("на") else "m" for teacher in group
+            }
+            self.assertEqual(genders, {"f", "m"})
+
+    def test_duplicate_fio_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp)
+            shutil.copytree(default_config_dir(), config, dirs_exist_ok=True)
+            path = config / "teachers.json"
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            raw["teachers"][1]["fio"] = raw["teachers"][0]["fio"]
+            path.write_text(json.dumps(raw), encoding="utf-8")
+            with self.assertRaises(CatalogError) as caught:
+                load_world(config)
+        self.assertIn("fio", str(caught.exception))

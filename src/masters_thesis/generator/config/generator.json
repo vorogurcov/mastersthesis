@@ -1,0 +1,155 @@
+{
+  "weights": {
+    "1": 15,
+    "2": 11,
+    "3": 18,
+    "4": 15,
+    "5": 11,
+    "6": 11,
+    "7": 10,
+    "8": 3,
+    "9": 6
+  },
+  "sampling": {
+    "age": [
+      17,
+      25
+    ],
+    "ege": [
+      55,
+      100
+    ],
+    "cohort_year": [
+      2016,
+      2025
+    ],
+    "groups_per_direction": 4,
+    "admin_lag_days": [
+      3,
+      10
+    ],
+    "max_ability_resamples": 800
+  },
+  "calendar": {
+    "semester_length": 150,
+    "exam": [
+      100,
+      119
+    ],
+    "retake_1": [
+      120,
+      129
+    ],
+    "retake_2": [
+      130,
+      139
+    ],
+    "admin": [
+      140,
+      149
+    ],
+    "leave_exam": [
+      100,
+      114
+    ]
+  },
+  "grades": {
+    "thresholds": [
+      2.5,
+      3.5,
+      4.5
+    ],
+    "teacher_shift": {
+      "harsh": -0.8,
+      "normal": 0.0,
+      "generous": 0.8
+    },
+    "noise_sigma": 0.05
+  },
+  "ability": {
+    "russian_coef": 0.3,
+    "russian_profile_coef": 0.55,
+    "other_subject_coef": 0.5,
+    "age_coef": 0.06,
+    "region_coef": 0.4,
+    "noise_sigma": 0.02,
+    "bands": {
+      "1": [
+        0.45,
+        0.99
+      ],
+      "2": [
+        0.02,
+        0.44
+      ],
+      "3": [
+        0.45,
+        0.99
+      ],
+      "4": [
+        0.45,
+        0.99
+      ],
+      "5": [
+        0.45,
+        0.99
+      ],
+      "6": [
+        0.45,
+        0.99
+      ],
+      "7": [
+        0.45,
+        0.99
+      ],
+      "8": [
+        1.22,
+        1.95
+      ],
+      "9": [
+        1.0,
+        1.21
+      ]
+    },
+    "type7_lazy_from": 0.72
+  },
+  "score_model": {
+    "average_profile": [
+      4.0,
+      0.8
+    ],
+    "average_common": 4.9,
+    "lazy_profile": [
+      2.6,
+      0.9
+    ],
+    "lazy_common": [
+      4.6,
+      0.4
+    ],
+    "quitter_start": [
+      4.0,
+      4.6
+    ],
+    "quitter_slope": [
+      1.05,
+      0.48
+    ],
+    "problems_start": 4.2,
+    "problems_slope": [
+      0.55,
+      1.15
+    ],
+    "smart_profile_start": 4.8,
+    "smart_profile_slope": 0.3,
+    "smart_common": 5.9,
+    "mediocre_profile": 3.5,
+    "mediocre_common": 4.0,
+    "post_spec_quitter_start": 4.2,
+    "post_spec_quitter_slope": [
+      1.35,
+      1.05
+    ],
+    "post_spec_origin": 5
+  }
+}

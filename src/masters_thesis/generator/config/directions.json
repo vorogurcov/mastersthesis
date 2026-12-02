@@ -1,0 +1,61 @@
+{
+  "directions": [
+    {
+      "id": "pmi",
+      "name": "Прикладная математика и информатика",
+      "institute_id": "cs",
+      "ege": [
+        {
+          "subject_id": "russian",
+          "profile": false
+        },
+        {
+          "subject_id": "math",
+          "profile": true
+        },
+        {
+          "subject_id": "informatics",
+          "profile": true
+        }
+      ]
+    },
+    {
+      "id": "ivt",
+      "name": "Информатика и вычислительная техника",
+      "institute_id": "cs",
+      "ege": [
+        {
+          "subject_id": "russian",
+          "profile": false
+        },
+        {
+          "subject_id": "math",
+          "profile": true
+        },
+        {
+          "subject_id": "informatics",
+          "profile": true
+        }
+      ]
+    },
+    {
+      "id": "ling",
+      "name": "Прикладная лингвистика",
+      "institute_id": "hum",
+      "ege": [
+        {
+          "subject_id": "russian",
+          "profile": true
+        },
+        {
+          "subject_id": "history",
+          "profile": false
+        },
+        {
+          "subject_id": "literature",
+          "profile": false
+        }
+      ]
+    }
+  ]
+}

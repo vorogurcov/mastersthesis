@@ -1,0 +1,24 @@
+{
+  "regions": [
+    {
+      "id": "spb",
+      "name": "Санкт-Петербург",
+      "smallness": 0.0
+    },
+    {
+      "id": "million",
+      "name": "Город-миллионник",
+      "smallness": 0.35
+    },
+    {
+      "id": "regional",
+      "name": "Областной центр",
+      "smallness": 0.65
+    },
+    {
+      "id": "small",
+      "name": "Малый город",
+      "smallness": 1.0
+    }
+  ]
+}

@@ -91,31 +91,43 @@ class AdapterTests(unittest.TestCase):
 
     def test_story_uses_the_template(self):
         outcomes = (
-            (RISK_EXPULSION, 800, "БЫЛ ОТЧИСЛЕН В ДНЕ 800"),
-            (RISK_GRADUATION, 900, "УСПЕШНО ВЫПУСТИЛСЯ В ДНЕ 900"),
-            (RISK_TRANSFER, 1000, "ПЕРЕВЕЛСЯ В ДРУГОЙ УНИВЕРСИТЕТ В ДНЕ 1000"),
+            (RISK_EXPULSION, 800, "ОТЧ 800"),
+            (RISK_GRADUATION, 900, "ВЫП 900"),
+            (RISK_TRANSFER, 1000, "УНИ 1000"),
         )
         catalog = self.world.catalog
         fio = catalog.teachers_by_id["cs_s1_c1__even"].fio
         body = "\n".join(
             (
-                "ДЕВУШКА ИЗ Санкт-Петербург ВОЗРАСТОМ 18 ЛЕТ ПОСТУПИЛ НА "
-                "Прикладная математика и информатика С ОЦЕНКАМИ ЕГЭ "
-                "91 БАЛЛОВ ПО Русский язык, 85 БАЛЛОВ ПО Математика, "
-                "77 БАЛЛОВ ПО Информатика В ДНЕ 0",
-                f"ПОЛУЧИЛ ПО ЭКЗАМЕНУ История ОЦЕНКУ 4 У ПРЕПОДАВАТЕЛЯ {fio} "
-                "В ДНЕ 120 ПОПЫТКА 2",
-                "ПОСТУПИЛ НА СПЕЦИАЛИЗАЦИЮ Системное программирование В ДНЕ 640",
-                "ПЕРЕВЕЛСЯ В АКАДЕМ В ДНЕ 700",
-                "ПЕРЕВЕЛСЯ НА НАПРАВЛЕНИЕ Информатика и вычислительная техника В ДНЕ 710",
+                "ЗАЧ Ж Санкт-Петербург 18 Прикладная математика и информатика "
+                "ЕГЭ 91 Русский язык, 85 Математика, 77 Информатика 0",
+                f"ЭКЗ История 4 {fio} 120 2",
+                "СПЕЦ Системное программирование 640",
+                "АКАД 700",
+                "ПЕР Информатика и вычислительная техника 710",
             )
         )
         for risk, time, ending in outcomes:
             with self.subTest(risk=risk):
                 text = to_text(trajectory(Outcome(risk, time)), self.world)
                 self.assertEqual(text, f"{body}\n{ending}")
-                self.assertNotIn("СПИСОК ЗАЧИСЛЕНИЯ", text)
-                self.assertNotIn("ПОЛНЫЙ ТЕКСТ", text)
+        # The compact grammar has no service phrases left to trim later.
+        text = to_text(trajectory(Outcome(RISK_EXPULSION, 800)), self.world)
+        for legacy in (
+            "СПИСОК ЗАЧИСЛЕНИЯ",
+            "ПОЛНЫЙ ТЕКСТ",
+            "В ДНЕ",
+            "БАЛЛОВ ПО",
+            "ПОЛУЧИЛ ПО ЭКЗАМЕНУ",
+            "У ПРЕПОДАВАТЕЛЯ",
+            "ПОПЫТКА",
+            "ПОСТУПИЛ НА",
+            "ПЕРЕВЕЛСЯ",
+            "БЫЛ ОТЧИСЛЕН",
+            "УСПЕШНО ВЫПУСТИЛСЯ",
+        ):
+            with self.subTest(legacy=legacy):
+                self.assertNotIn(legacy, text)
 
     def test_train_csv_keeps_newlines_inside_the_text_cell(self):
         student = trajectory(Outcome(RISK_EXPULSION, 800))

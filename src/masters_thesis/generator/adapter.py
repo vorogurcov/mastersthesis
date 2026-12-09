@@ -1,4 +1,23 @@
-"""Render a trajectory as the train.csv story."""
+"""Render a trajectory as the train.csv story.
+
+The story uses a compact event grammar: one record per line, fields separated
+by single spaces. Field order is fixed, so service words such as ``В ДНЕ`` or
+``ПОПЫТКА`` are not needed.
+
+    ЗАЧ <М|Ж> <регион> <возраст> <направление> ЕГЭ <балл> <предмет> ... <день>
+    ЭКЗ <экзамен> <оценка> <ФИО> <день> <попытка>
+    СПЕЦ <специализация> <день>
+    ПЕР <направление> <день>
+    АКАД <день>
+    ОТЧ <день>
+    ВЫП <день>
+    УНИ <день>
+
+``ЗАЧ`` opens the stream, ``ОТЧ``/``ВЫП``/``УНИ`` close it. The day is always
+read from its fixed position: the last field, except for ``ЭКЗ``, where it is
+followed by the attempt number. Short fixed codes keep the text compact for the
+tokenizer without dropping any value.
+"""
 
 from __future__ import annotations
 
@@ -21,11 +40,18 @@ from masters_thesis.generator.models import (
     TransferPayload,
 )
 
-_SEX = {"m": "ПАРЕНЬ", "f": "ДЕВУШКА"}
+_ENROLL = "ЗАЧ"
+_GRADE = "ЭКЗ"
+_SPECIALIZATION = "СПЕЦ"
+_TRANSFER = "ПЕР"
+_ACADEMIC = "АКАД"
+_EGE = "ЕГЭ"
+
+_SEX = {"m": "М", "f": "Ж"}
 _OUTCOME = {
-    RISK_EXPULSION: "БЫЛ ОТЧИСЛЕН В ДНЕ {time}",
-    RISK_GRADUATION: "УСПЕШНО ВЫПУСТИЛСЯ В ДНЕ {time}",
-    RISK_TRANSFER: "ПЕРЕВЕЛСЯ В ДРУГОЙ УНИВЕРСИТЕТ В ДНЕ {time}",
+    RISK_EXPULSION: "ОТЧ {time}",
+    RISK_GRADUATION: "ВЫП {time}",
+    RISK_TRANSFER: "УНИ {time}",
 }
 
 
@@ -68,13 +94,10 @@ def _enrollment_line(time: int, payload: EnrollmentPayload, world: World) -> str
     region = _name(world.catalog.regions, payload.region_id, "region")
     direction = _name(world.catalog.directions, payload.direction_id, "direction")
     ege = ", ".join(
-        f"{score.score} БАЛЛОВ ПО {_name(world.catalog.subjects, score.subject_id, 'subject')}"
+        f"{score.score} {_name(world.catalog.subjects, score.subject_id, 'subject')}"
         for score in payload.ege
     )
-    return (
-        f"{sex} ИЗ {region} ВОЗРАСТОМ {payload.age} ЛЕТ ПОСТУПИЛ НА {direction} "
-        f"С ОЦЕНКАМИ ЕГЭ {ege} В ДНЕ {time}"
-    )
+    return f"{_ENROLL} {sex} {region} {payload.age} {direction} {_EGE} {ege} {time}"
 
 
 def _grade_line(time: int, payload: GradePayload, world: World) -> str:
@@ -83,22 +106,19 @@ def _grade_line(time: int, payload: GradePayload, world: World) -> str:
         teacher = world.catalog.teachers_by_id[payload.teacher_id]
     except KeyError as exc:
         raise ValueError(f"unknown teacher {payload.teacher_id}") from exc
-    return (
-        f"ПОЛУЧИЛ ПО ЭКЗАМЕНУ {subject} ОЦЕНКУ {payload.grade} "
-        f"У ПРЕПОДАВАТЕЛЯ {teacher.fio} В ДНЕ {time} ПОПЫТКА {payload.attempt}"
-    )
+    return f"{_GRADE} {subject} {payload.grade} {teacher.fio} {time} {payload.attempt}"
 
 
 def _specialization_line(time: int, payload: SpecializationPayload, world: World) -> str:
     name = _name(world.catalog.specializations, payload.specialization_id, "specialization")
-    return f"ПОСТУПИЛ НА СПЕЦИАЛИЗАЦИЮ {name} В ДНЕ {time}"
+    return f"{_SPECIALIZATION} {name} {time}"
 
 
 def _transfer_line(time: int, payload: TransferPayload, world: World) -> str:
     if payload.destination == ACADEMIC_LEAVE:
-        return f"ПЕРЕВЕЛСЯ В АКАДЕМ В ДНЕ {time}"
+        return f"{_ACADEMIC} {time}"
     direction = _name(world.catalog.directions, payload.destination, "direction")
-    return f"ПЕРЕВЕЛСЯ НА НАПРАВЛЕНИЕ {direction} В ДНЕ {time}"
+    return f"{_TRANSFER} {direction} {time}"
 
 
 def _outcome_line(outcome: Outcome) -> str:

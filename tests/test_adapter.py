@@ -3,6 +3,7 @@ import json
 import shutil
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 from masters_thesis.generator import (
@@ -29,12 +30,19 @@ from masters_thesis.generator.models import (
 )
 
 
+ENROLL_DATE = date(2020, 9, 1)
+EXAM_DATE = ENROLL_DATE + timedelta(days=120)
+SPEC_DATE = ENROLL_DATE + timedelta(days=640)
+LEAVE_DATE = ENROLL_DATE + timedelta(days=700)
+TRANSFER_DATE = ENROLL_DATE + timedelta(days=710)
+
+
 def trajectory(outcome: Outcome) -> Trajectory:
     return Trajectory(
         student_id=1,
         events=(
             Event(
-                time=0,
+                time=ENROLL_DATE,
                 kind=2,
                 payload=EnrollmentPayload(
                     direction_id="pmi",
@@ -49,7 +57,7 @@ def trajectory(outcome: Outcome) -> Trajectory:
                 ),
             ),
             Event(
-                time=120,
+                time=EXAM_DATE,
                 kind=1,
                 payload=GradePayload(
                     subject_id="cs_s1_c1",
@@ -59,17 +67,17 @@ def trajectory(outcome: Outcome) -> Trajectory:
                 ),
             ),
             Event(
-                time=640,
+                time=SPEC_DATE,
                 kind=3,
                 payload=SpecializationPayload("pmi_sys"),
             ),
             Event(
-                time=700,
+                time=LEAVE_DATE,
                 kind=4,
                 payload=TransferPayload(ACADEMIC_LEAVE),
             ),
             Event(
-                time=710,
+                time=TRANSFER_DATE,
                 kind=4,
                 payload=TransferPayload("ivt"),
             ),
@@ -91,20 +99,33 @@ class AdapterTests(unittest.TestCase):
 
     def test_story_uses_the_template(self):
         outcomes = (
-            (RISK_EXPULSION, 800, "ОТЧ 800"),
-            (RISK_GRADUATION, 900, "ВЫП 900"),
-            (RISK_TRANSFER, 1000, "УНИ 1000"),
+            (
+                RISK_EXPULSION,
+                ENROLL_DATE + timedelta(days=800),
+                f"ОТЧ {(ENROLL_DATE + timedelta(days=800)).isoformat()}",
+            ),
+            (
+                RISK_GRADUATION,
+                ENROLL_DATE + timedelta(days=900),
+                f"ВЫП {(ENROLL_DATE + timedelta(days=900)).isoformat()}",
+            ),
+            (
+                RISK_TRANSFER,
+                ENROLL_DATE + timedelta(days=1000),
+                f"УНИ {(ENROLL_DATE + timedelta(days=1000)).isoformat()}",
+            ),
         )
         catalog = self.world.catalog
         fio = catalog.teachers_by_id["cs_s1_c1__even"].fio
         body = "\n".join(
             (
                 "ЗАЧ Ж Санкт-Петербург 18 Прикладная математика и информатика "
-                "ЕГЭ 91 Русский язык, 85 Математика, 77 Информатика 0",
-                f"ЭКЗ История 4 {fio} 120 2",
-                "СПЕЦ Системное программирование 640",
-                "АКАД 700",
-                "ПЕР Информатика и вычислительная техника 710",
+                f"ЕГЭ 91 Русский язык, 85 Математика, 77 Информатика "
+                f"{ENROLL_DATE.isoformat()}",
+                f"ЭКЗ История 4 {fio} {EXAM_DATE.isoformat()} 2",
+                f"СПЕЦ Системное программирование {SPEC_DATE.isoformat()}",
+                f"АКАД {LEAVE_DATE.isoformat()}",
+                f"ПЕР Информатика и вычислительная техника {TRANSFER_DATE.isoformat()}",
             )
         )
         for risk, time, ending in outcomes:
@@ -112,7 +133,10 @@ class AdapterTests(unittest.TestCase):
                 text = to_text(trajectory(Outcome(risk, time)), self.world)
                 self.assertEqual(text, f"{body}\n{ending}")
         # The compact grammar has no service phrases left to trim later.
-        text = to_text(trajectory(Outcome(RISK_EXPULSION, 800)), self.world)
+        text = to_text(
+            trajectory(Outcome(RISK_EXPULSION, ENROLL_DATE + timedelta(days=800))),
+            self.world,
+        )
         for legacy in (
             "СПИСОК ЗАЧИСЛЕНИЯ",
             "ПОЛНЫЙ ТЕКСТ",
@@ -130,7 +154,7 @@ class AdapterTests(unittest.TestCase):
                 self.assertNotIn(legacy, text)
 
     def test_train_csv_keeps_newlines_inside_the_text_cell(self):
-        student = trajectory(Outcome(RISK_EXPULSION, 800))
+        student = trajectory(Outcome(RISK_EXPULSION, ENROLL_DATE + timedelta(days=800)))
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "train.csv"
             write_train_csv([student], path, self.world)

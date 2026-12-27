@@ -4,6 +4,7 @@ import shutil
 import tempfile
 import unittest
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 from masters_thesis.generator import (
@@ -23,6 +24,16 @@ from masters_thesis.generator.scoring import (
     Policy,
     integer_grade,
 )
+
+
+def slot_of(trajectory, moment):
+    enroll_date = trajectory.events[0].time
+    return (moment - enroll_date).days // 150
+
+
+def local_day_of(trajectory, moment):
+    enroll_date = trajectory.events[0].time
+    return (moment - enroll_date).days % 150
 
 
 def grade_events(trajectory):
@@ -193,8 +204,8 @@ class TrajectoryTests(unittest.TestCase):
         for event in grade_events(trajectory):
             if event.payload.attempt != 1:
                 continue
-            slot = event.time // 150
-            counts[slot].append(event.time % 150)
+            slot = slot_of(trajectory, event.time)
+            counts[slot].append(local_day_of(trajectory, event.time))
         for semester in range(1, 5):
             days = counts[semester - 1]
             self.assertEqual(len(days), 6)
@@ -280,7 +291,7 @@ class TrajectoryTests(unittest.TestCase):
             ]
             self.assertEqual(len(leaves), 1)
             leave = leaves[0]
-            if (leave.time // 150) % 2 == 0:
+            if slot_of(trajectory, leave.time) % 2 == 0:
                 saw_fall = True
             else:
                 saw_spring = True
@@ -302,8 +313,8 @@ class TrajectoryTests(unittest.TestCase):
                     self.assertGreaterEqual(after[0].payload.grade, 3)
             next_grades = [event for event in grade_events(trajectory) if event.time > leave.time]
             self.assertTrue(next_grades)
-            leave_slot = leave.time // 150
-            next_slot = min(event.time for event in next_grades) // 150
+            leave_slot = slot_of(trajectory, leave.time)
+            next_slot = slot_of(trajectory, min(event.time for event in next_grades))
             expected = leave_slot + (2 if leave_slot % 2 == 0 else 1)
             self.assertGreaterEqual(next_slot, expected)
             self.assertFalse(any(event.payload.attempt >= 3 for event in grade_events(trajectory)))
@@ -355,7 +366,10 @@ class TrajectoryTests(unittest.TestCase):
 
     def _assert_shape(self, trajectory):
         self.assertEqual(trajectory.events[0].kind, 2)
-        self.assertEqual(trajectory.events[0].time, 0)
+        self.assertEqual(
+            trajectory.events[0].time,
+            date(trajectory.latents.cohort_year, 9, 1),
+        )
         self.assertEqual(len(trajectory.events[0].payload.ege), 3)
         times = [event.time for event in trajectory.events]
         self.assertEqual(times, sorted(times))

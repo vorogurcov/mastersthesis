@@ -7,14 +7,14 @@ import random
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
 
-from masters_thesis.generator.ability import (
+from masters_thesis.generator.core.ability import (
     Covariates,
     lerp,
     norm_in,
     pick_semester,
 )
-from masters_thesis.generator.catalog import Catalog, PlannedSubject, World
-from masters_thesis.generator.models import (
+from masters_thesis.generator.core.catalog import Catalog, PlannedSubject, World
+from masters_thesis.generator.core.models import (
     ACADEMIC_LEAVE,
     RISK_EXPULSION,
     RISK_GRADUATION,
@@ -38,7 +38,7 @@ from masters_thesis.generator.models import (
     Trajectory,
     TransferPayload,
 )
-from masters_thesis.generator.scoring import (
+from masters_thesis.generator.core.scoring import (
     MODE_AVERAGE,
     MODE_GENIUS,
     MODE_LAZY,
@@ -48,7 +48,7 @@ from masters_thesis.generator.scoring import (
     Policy,
     integer_grade,
 )
-from masters_thesis.generator.timetable import assign_days
+from masters_thesis.generator.core.timetable import assign_days
 
 
 @dataclass

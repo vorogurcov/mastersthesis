@@ -1,19 +1,15 @@
 import random
 import unittest
 
-from masters_thesis.generator import (
-    generate_one,
-    load_world,
-    to_tokenized_text,
-    token_vocabulary,
-)
+from masters_thesis.generator import StudentGenerator
 
 
 class TokenVocabularyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.world = load_world()
-        cls.vocabulary = token_vocabulary()
+        cls.generator = StudentGenerator()
+        cls.world = cls.generator.world
+        cls.vocabulary = cls.generator.token_vocabulary()
 
     def test_vocabulary_is_unique_and_contains_format_tokens(self):
         self.assertIsInstance(self.vocabulary, list)
@@ -70,9 +66,9 @@ class TokenVocabularyTests(unittest.TestCase):
         known = set(self.vocabulary)
         for situation in range(1, 10):
             for index in range(10):
-                trajectory = generate_one(
-                    index, rng, self.world, situation_type=situation
+                trajectory = self.generator.generate_one(
+                    index, rng, situation_type=situation
                 )
-                text = to_tokenized_text(trajectory, self.world)
+                text = self.generator.to_tokenized_text(trajectory)
                 for token in text.split():
                     self.assertIn(token, known)

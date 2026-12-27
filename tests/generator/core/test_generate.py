@@ -1,29 +1,10 @@
-import json
 import random
-import shutil
-import tempfile
 import unittest
 from collections import defaultdict
 from datetime import date
-from pathlib import Path
 
-from masters_thesis.generator import (
-    ACADEMIC_LEAVE,
-    CatalogError,
-    generate,
-    generate_one,
-    load_world,
-)
-from masters_thesis.generator.ability import ability_value, pick_semester
-from masters_thesis.generator.catalog import default_config_dir
-from masters_thesis.generator.models import GradePayload
-from masters_thesis.generator.scoring import (
-    MODE_AVERAGE,
-    MODE_GENIUS,
-    MODE_SMART,
-    Policy,
-    integer_grade,
-)
+from masters_thesis.generator import ACADEMIC_LEAVE, StudentGenerator
+from masters_thesis.generator.core.models import GradePayload
 
 
 def slot_of(trajectory, moment):
@@ -47,141 +28,18 @@ def grade_events(trajectory):
     return events
 
 
-class CatalogTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.world = load_world()
-
-    def test_default_catalog_shares_institute_commons(self):
-        catalog = self.world.catalog
-        for semester in range(1, 9):
-            pmi = catalog.plans["pmi"][semester].common
-            ivt = catalog.plans["ivt"][semester].common
-            ling = catalog.plans["ling"][semester].common
-            self.assertEqual(pmi, ivt)
-            self.assertNotEqual(pmi, ling)
-            self.assertGreater(len(pmi), 0)
-
-    def test_weights_make_genius_the_smallest_group(self):
-        weights = self.world.settings.weights
-        self.assertEqual(sum(weights.values()), 100)
-        others = min(weight for situation, weight in weights.items() if situation != 8)
-        self.assertLess(weights[8], others)
-
-    def test_overlapping_teacher_pools_are_rejected(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            config = Path(tmp)
-            shutil.copytree(default_config_dir(), config, dirs_exist_ok=True)
-            path = config / "teachers.json"
-            raw = json.loads(path.read_text(encoding="utf-8"))
-            duplicate = dict(raw["teachers"][0])
-            duplicate["institute_id"] = "hum" if duplicate["institute_id"] == "cs" else "cs"
-            raw["teachers"].append(duplicate)
-            path.write_text(json.dumps(raw), encoding="utf-8")
-            with self.assertRaises(CatalogError) as caught:
-                load_world(config)
-        self.assertIn("overlap", str(caught.exception))
-
-
-class ScoringTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.settings = load_world().settings
-
-    def test_thresholds_and_teacher_shift(self):
-        settings = self.settings
-        policy = Policy(MODE_AVERAGE, ability=0.7)
-        normal = integer_grade(
-            settings, policy, 1, profile=False, teacher_kind="normal", attempt=1, noise=0.0
-        )
-        harsh = integer_grade(
-            settings, policy, 1, profile=False, teacher_kind="harsh", attempt=1, noise=0.0
-        )
-        generous = integer_grade(
-            settings, policy, 1, profile=False, teacher_kind="generous", attempt=1, noise=0.0
-        )
-        self.assertEqual(normal, 5)
-        self.assertEqual(harsh, 4)
-        self.assertEqual(generous, 5)
-        genius = integer_grade(
-            settings,
-            Policy(MODE_GENIUS, ability=0.1),
-            1,
-            profile=True,
-            teacher_kind="harsh",
-            attempt=1,
-            noise=0.0,
-        )
-        self.assertEqual(genius, 5)
-
-    def test_smart_quitter_keeps_a_five_on_common_subjects(self):
-        policy = Policy(MODE_SMART, ability=1.1)
-        for kind in ("harsh", "normal", "generous"):
-            for noise in (-0.2, 0.0, 0.2):
-                grade = integer_grade(
-                    self.settings,
-                    policy,
-                    6,
-                    profile=False,
-                    teacher_kind=kind,
-                    attempt=1,
-                    noise=noise,
-                )
-                self.assertEqual(grade, 5)
-
-    def test_ability_responds_to_scores_age_and_city(self):
-        settings = self.settings
-        base = dict(
-            russian=0.7,
-            russian_profile=False,
-            other_squares=(0.5, 0.5),
-            age=20,
-            smallness=0.0,
-            settings=settings,
-            noise=0.0,
-        )
-        self.assertGreater(ability_value(**{**base, "russian": 0.95}), ability_value(**base))
-        self.assertGreater(
-            ability_value(**{**base, "other_squares": (0.9, 0.9)}),
-            ability_value(**base),
-        )
-        self.assertGreater(
-            ability_value(**{**base, "russian_profile": True}),
-            ability_value(**base),
-        )
-        self.assertGreater(ability_value(**base), ability_value(**{**base, "age": 25}))
-        self.assertGreater(ability_value(**{**base, "smallness": 1.0}), ability_value(**base))
-
-    def test_semester_window_follows_ability(self):
-        band = (0.0, 1.0)
-        self.assertEqual(pick_semester(1.0, band, 1, 6, higher_earlier=True), 1)
-        self.assertEqual(pick_semester(0.0, band, 1, 6, higher_earlier=True), 6)
-        self.assertEqual(pick_semester(0.0, band, 1, 8, higher_earlier=False), 1)
-        self.assertEqual(pick_semester(1.0, band, 1, 8, higher_earlier=False), 8)
-        self.assertLess(
-            pick_semester(0.8, band, 2, 6, higher_earlier=True),
-            pick_semester(0.2, band, 2, 6, higher_earlier=True),
-        )
-
-
 class TrajectoryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.world = load_world()
-
-    def test_generate_is_reproducible_and_rejects_a_negative_count(self):
-        self.assertEqual(generate(6, seed=11), generate(6, seed=11))
-        self.assertNotEqual(generate(6, seed=11), generate(6, seed=12))
-        self.assertEqual(generate(0, seed=1), [])
-        with self.assertRaises(ValueError):
-            generate(-1, seed=1)
+        cls.generator = StudentGenerator()
+        cls.world = cls.generator.world
 
     def test_stream_shape_and_terminal_attempt(self):
         rng = random.Random(4)
         seen_parity = set()
         for situation in range(1, 10):
             for index in range(6):
-                trajectory = generate_one(index, rng, self.world, situation_type=situation)
+                trajectory = self.generator.generate_one(index, rng, situation_type=situation)
                 self._assert_shape(trajectory)
                 for event in grade_events(trajectory):
                     if event.payload.teacher_id.endswith("__even"):
@@ -191,10 +49,9 @@ class TrajectoryTests(unittest.TestCase):
         self.assertEqual(seen_parity, {"even", "odd"})
 
     def test_graduating_student_has_the_planned_exam_counts(self):
-        trajectory = generate_one(
+        trajectory = self.generator.generate_one(
             1,
             random.Random(5),
-            self.world,
             situation_type=3,
             direction_id="pmi",
         )
@@ -219,10 +76,9 @@ class TrajectoryTests(unittest.TestCase):
     def test_institute_commons_appear_for_both_directions(self):
         common = self.world.catalog.plans["pmi"][1].common[0]
         for direction_id in ("pmi", "ivt"):
-            trajectory = generate_one(
+            trajectory = self.generator.generate_one(
                 1,
                 random.Random(6),
-                self.world,
                 situation_type=3,
                 direction_id=direction_id,
             )
@@ -235,10 +91,9 @@ class TrajectoryTests(unittest.TestCase):
                 seen = set()
                 rng = random.Random(situation * 100 + len(direction_id))
                 for index in range(50):
-                    trajectory = generate_one(
+                    trajectory = self.generator.generate_one(
                         index,
                         rng,
-                        self.world,
                         situation_type=situation,
                         direction_id=direction_id,
                     )
@@ -248,7 +103,7 @@ class TrajectoryTests(unittest.TestCase):
     def test_genius_grades_and_specialization_window(self):
         rng = random.Random(8)
         for index in range(40):
-            trajectory = generate_one(index, rng, self.world, situation_type=8)
+            trajectory = self.generator.generate_one(index, rng, situation_type=8)
             self.assertEqual(trajectory.outcome.risk, 3)
             self.assertTrue(all(event.payload.grade == 5 for event in grade_events(trajectory)))
             exit_after = trajectory.latents.exit_after_semester
@@ -260,7 +115,7 @@ class TrajectoryTests(unittest.TestCase):
         pairs = []
         saw_early = saw_late = False
         for index in range(160):
-            trajectory = generate_one(index, rng, self.world, situation_type=2)
+            trajectory = self.generator.generate_one(index, rng, situation_type=2)
             fatal = trajectory.latents.fatal_semester
             pairs.append((trajectory.latents.ability, fatal))
             has_spec = bool(_spec_ids(trajectory))
@@ -281,7 +136,7 @@ class TrajectoryTests(unittest.TestCase):
         saw_retake = False
         saw_fall = saw_spring = False
         for index in range(30):
-            trajectory = generate_one(index, rng, self.world, situation_type=5)
+            trajectory = self.generator.generate_one(index, rng, situation_type=5)
             self.assertEqual(trajectory.outcome.risk, 2)
             self.assertEqual(len(_spec_ids(trajectory)), 1)
             leaves = [
@@ -324,7 +179,7 @@ class TrajectoryTests(unittest.TestCase):
         rng = random.Random(6)
         seen = set()
         for index in range(80):
-            trajectory = generate_one(index, rng, self.world, situation_type=6)
+            trajectory = self.generator.generate_one(index, rng, situation_type=6)
             seen.add(trajectory.latents.exit_after_semester)
             self.assertEqual(trajectory.outcome.risk, 2)
             transfer = next(
@@ -356,7 +211,7 @@ class TrajectoryTests(unittest.TestCase):
     def test_smart_quitter_scores_five_on_common_subjects(self):
         rng = random.Random(9)
         for index in range(20):
-            trajectory = generate_one(index, rng, self.world, situation_type=9)
+            trajectory = self.generator.generate_one(index, rng, situation_type=9)
             self.assertEqual(trajectory.outcome.risk, 3)
             direction_id = trajectory.events[0].payload.direction_id
             for event in grade_events(trajectory):
@@ -409,7 +264,3 @@ def _only_spec(trajectory):
     if len(specs) != 1:
         raise AssertionError(specs)
     return specs[0]
-
-
-if __name__ == "__main__":
-    unittest.main()

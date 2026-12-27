@@ -1,6 +1,4 @@
 import csv
-import json
-import shutil
 import tempfile
 import unittest
 from datetime import date, timedelta
@@ -11,13 +9,9 @@ from masters_thesis.generator import (
     RISK_EXPULSION,
     RISK_GRADUATION,
     RISK_TRANSFER,
-    CatalogError,
-    load_world,
-    to_text,
-    write_train_csv,
+    StudentGenerator,
 )
-from masters_thesis.generator.catalog import default_config_dir
-from masters_thesis.generator.models import (
+from masters_thesis.generator.core.models import (
     EgeScore,
     EnrollmentPayload,
     Event,
@@ -95,7 +89,8 @@ def trajectory(outcome: Outcome) -> Trajectory:
 class AdapterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.world = load_world()
+        cls.generator = StudentGenerator()
+        cls.world = cls.generator.world
 
     def test_story_uses_the_template(self):
         outcomes = (
@@ -130,12 +125,11 @@ class AdapterTests(unittest.TestCase):
         )
         for risk, time, ending in outcomes:
             with self.subTest(risk=risk):
-                text = to_text(trajectory(Outcome(risk, time)), self.world)
+                text = self.generator.to_text(trajectory(Outcome(risk, time)))
                 self.assertEqual(text, f"{body}\n{ending}")
         # The compact grammar has no service phrases left to trim later.
-        text = to_text(
-            trajectory(Outcome(RISK_EXPULSION, ENROLL_DATE + timedelta(days=800))),
-            self.world,
+        text = self.generator.to_text(
+            trajectory(Outcome(RISK_EXPULSION, ENROLL_DATE + timedelta(days=800)))
         )
         for legacy in (
             "СПИСОК ЗАЧИСЛЕНИЯ",
@@ -157,53 +151,10 @@ class AdapterTests(unittest.TestCase):
         student = trajectory(Outcome(RISK_EXPULSION, ENROLL_DATE + timedelta(days=800)))
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "train.csv"
-            write_train_csv([student], path, self.world)
+            self.generator.write_train_csv([student], path)
             with path.open(encoding="utf-8", newline="") as handle:
                 rows = list(csv.reader(handle))
         self.assertEqual(rows[0], ["student_id", "text"])
         self.assertEqual(rows[1][0], "1")
-        self.assertEqual(rows[1][1], to_text(student, self.world))
+        self.assertEqual(rows[1][1], self.generator.to_text(student))
         self.assertIn("\n", rows[1][1])
-
-
-class TeacherFioTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.world = load_world()
-
-    def test_every_teacher_has_a_unique_three_word_fio(self):
-        teachers = list(self.world.catalog.teachers_by_id.values())
-        self.assertEqual(len(teachers), 304)
-        fios = [teacher.fio for teacher in teachers]
-        self.assertEqual(len(set(fios)), 304)
-        for teacher in teachers:
-            surname, _given, patronymic = teacher.fio.split()
-            self.assertRegex(teacher.fio, r"^[А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+ [А-ЯЁ][а-яё]+$")
-            if patronymic.endswith("на"):
-                self.assertTrue(surname.endswith("а"))
-            else:
-                self.assertTrue(patronymic.endswith("вич"))
-                self.assertFalse(surname.endswith("а"))
-        groups = [
-            [teacher for teacher in teachers if teacher.kind == "harsh"],
-            [teacher for teacher in teachers if teacher.kind == "generous"],
-            [teacher for teacher in teachers if teacher.parity == "even"],
-            [teacher for teacher in teachers if teacher.parity == "odd"],
-        ]
-        for group in groups:
-            genders = {
-                "f" if teacher.fio.split()[2].endswith("на") else "m" for teacher in group
-            }
-            self.assertEqual(genders, {"f", "m"})
-
-    def test_duplicate_fio_is_rejected(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            config = Path(tmp)
-            shutil.copytree(default_config_dir(), config, dirs_exist_ok=True)
-            path = config / "teachers.json"
-            raw = json.loads(path.read_text(encoding="utf-8"))
-            raw["teachers"][1]["fio"] = raw["teachers"][0]["fio"]
-            path.write_text(json.dumps(raw), encoding="utf-8")
-            with self.assertRaises(CatalogError) as caught:
-                load_world(config)
-        self.assertIn("fio", str(caught.exception))

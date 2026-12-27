@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 
-from masters_thesis.generator.catalog import Settings, World
+from masters_thesis.generator.core.catalog import Settings, World
 
 
 @dataclass(frozen=True, slots=True)

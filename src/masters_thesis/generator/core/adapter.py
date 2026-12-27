@@ -26,8 +26,8 @@ from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 
-from masters_thesis.generator.catalog import World
-from masters_thesis.generator.models import (
+from masters_thesis.generator.core.catalog import World
+from masters_thesis.generator.core.models import (
     ACADEMIC_LEAVE,
     RISK_EXPULSION,
     RISK_GRADUATION,
@@ -56,7 +56,7 @@ _OUTCOME = {
 }
 
 
-def to_text(trajectory: Trajectory, world: World) -> str:
+def _to_text(trajectory: Trajectory, world: World) -> str:
     """Return one phrase per line, with the outcome on the last line."""
 
     lines = [_event_line(event, world) for event in trajectory.events]
@@ -64,7 +64,7 @@ def to_text(trajectory: Trajectory, world: World) -> str:
     return "\n".join(lines)
 
 
-def write_train_csv(
+def _write_train_csv(
     trajectories: Sequence[Trajectory | str], path: Path, world: World
 ) -> None:
     """Write ``student_id,text`` in UTF-8. Newlines inside ``text`` stay in the cell.
@@ -80,7 +80,7 @@ def write_train_csv(
                 writer.writerow([index, trajectory])
             else:
                 writer.writerow(
-                    [trajectory.student_id, to_text(trajectory, world)]
+                    [trajectory.student_id, _to_text(trajectory, world)]
                 )
 
 
@@ -155,10 +155,3 @@ def _name(mapping: dict, key: str, label: str) -> str:
     except KeyError as exc:
         raise ValueError(f"unknown {label} {key}") from exc
     return item.name
-
-
-from masters_thesis.generator.tokenized import (  # noqa: E402,F401
-    to_tokenized_text,
-    token_vocabulary,
-    write_tokenized_csv,
-)

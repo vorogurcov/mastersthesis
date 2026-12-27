@@ -18,8 +18,8 @@ from collections.abc import Sequence
 from datetime import date, timedelta
 from pathlib import Path
 
-from masters_thesis.generator.catalog import Settings, World, load_world
-from masters_thesis.generator.models import (
+from masters_thesis.generator.core.catalog import Settings, World
+from masters_thesis.generator.core.models import (
     ACADEMIC_LEAVE,
     RISK_EXPULSION,
     RISK_GRADUATION,
@@ -83,7 +83,7 @@ _STUDY_SEMESTERS = 8
 _MAX_LEAVE_EXTRA_SLOTS = 2
 
 
-def token_vocabulary(config_dir: Path | None = None) -> list[str]:
+def _token_vocabulary(world: World) -> list[str]:
     """Return every special token the generator can emit, in stable order.
 
     The vocabulary expands catalog identifiers (regions, directions,
@@ -91,10 +91,6 @@ def token_vocabulary(config_dir: Path | None = None) -> list[str]:
     bins, so it can be used to extend a tokenizer's special tokens directly.
     """
 
-    return _token_vocabulary(load_world(config_dir))
-
-
-def _token_vocabulary(world: World) -> list[str]:
     catalog = world.catalog
     settings = world.settings
     tokens: list[str] = []
@@ -173,7 +169,7 @@ def _max_relative_year(settings: Settings) -> int:
     )
 
 
-def to_tokenized_text(trajectory: Trajectory, world: World) -> str:
+def _to_tokenized_text(trajectory: Trajectory, world: World) -> str:
     """Return one tokenized line per event, with the outcome on the last line."""
 
     if not trajectory.events:
@@ -198,10 +194,10 @@ def to_tokenized_text(trajectory: Trajectory, world: World) -> str:
     return "\n".join(lines)
 
 
-def write_tokenized_csv(
+def _write_tokenized_csv(
     items: Sequence[Trajectory | str],
     path: Path,
-    world: World | None = None,
+    world: World,
 ) -> None:
     """Write ``student_id,text`` in UTF-8 for tokenized trajectories or strings."""
 
@@ -212,9 +208,7 @@ def write_tokenized_csv(
             if isinstance(item, str):
                 writer.writerow([index, item])
                 continue
-            if world is None:
-                raise ValueError("world is required to tokenize trajectories")
-            writer.writerow([item.student_id, to_tokenized_text(item, world)])
+            writer.writerow([item.student_id, _to_tokenized_text(item, world)])
 
 
 def dt_token(days: int) -> str:

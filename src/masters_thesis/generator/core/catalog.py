@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from masters_thesis.generator.models import SITUATION_TYPES
+from masters_thesis.generator.core.models import SITUATION_TYPES
 
 CONFIG_FILES = (
     "institutes.json",

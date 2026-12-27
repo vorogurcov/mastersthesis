@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from masters_thesis.generator.catalog import Settings
+from masters_thesis.generator.core.catalog import Settings
 
 MODE_AVERAGE = "average"
 MODE_LAZY = "lazy"

@@ -3,6 +3,7 @@
 from masters_thesis.generator.adapter import (
     to_text,
     to_tokenized_text,
+    token_vocabulary,
     write_tokenized_csv,
     write_train_csv,
 )
@@ -50,6 +51,7 @@ __all__ = [
     "load_world",
     "to_text",
     "to_tokenized_text",
+    "token_vocabulary",
     "write_tokenized_csv",
     "write_train_csv",
 ]

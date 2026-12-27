@@ -242,7 +242,7 @@
 
 ## Токенный режим
 
-`generate_tokenized(n, *, seed, config_dir=None)` возвращает `n` строк в той же последовательности случайных чисел, что и `generate`; `to_tokenized_text(trajectory, world)` переводит одну траекторию, а `write_tokenized_csv` пишет `student_id,text`.
+`generate_tokenized(n, *, seed, config_dir=None)` возвращает `n` строк в той же последовательности случайных чисел, что и `generate`; `to_tokenized_text(trajectory, world)` переводит одну траекторию, а `write_tokenized_csv` пишет `student_id,text`. `token_vocabulary(config_dir=None)` возвращает массив всех возможных токенов для текущего каталога и настроек — его можно передать в токенизатор как список специальных токенов.
 
 Каждое событие — строка из токенов `<|...|>`, разделённых пробелами. Порядок: токен типа события, четыре токена времени, затем поля события; исход идёт последней строкой.
 

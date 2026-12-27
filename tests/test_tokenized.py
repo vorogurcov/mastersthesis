@@ -1,0 +1,78 @@
+import random
+import unittest
+
+from masters_thesis.generator import (
+    generate_one,
+    load_world,
+    to_tokenized_text,
+    token_vocabulary,
+)
+
+
+class TokenVocabularyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.world = load_world()
+        cls.vocabulary = token_vocabulary()
+
+    def test_vocabulary_is_unique_and_contains_format_tokens(self):
+        self.assertIsInstance(self.vocabulary, list)
+        self.assertEqual(len(self.vocabulary), len(set(self.vocabulary)))
+        for token in (
+            "<|enroll|>",
+            "<|exam|>",
+            "<|specialization|>",
+            "<|transfer|>",
+            "<|academic_leave|>",
+            "<|expulsion|>",
+            "<|graduation|>",
+            "<|university_transfer|>",
+            "<|year_rel_0|>",
+            "<|year_rel_4|>",
+            "<|month_12|>",
+            "<|day_31|>",
+            "<|dt_0|>",
+            "<|dt_366_plus|>",
+            "<|sex_m|>",
+            "<|sex_f|>",
+            "<|age_17_19|>",
+            "<|age_25_plus|>",
+            "<|ege_55_59|>",
+            "<|attempt_1|>",
+            "<|grade_2|>",
+            "<|grade_5|>",
+        ):
+            with self.subTest(token=token):
+                self.assertIn(token, self.vocabulary)
+        self.assertNotIn("<|year_rel_5|>", self.vocabulary)
+
+    def test_vocabulary_expands_catalog_identifiers(self):
+        catalog = self.world.catalog
+        for region_id in catalog.region_order:
+            self.assertIn(f"<|region_{region_id}|>", self.vocabulary)
+        for direction_id in catalog.direction_order:
+            self.assertIn(f"<|direction_{direction_id}|>", self.vocabulary)
+        for specialization_id in catalog.specializations:
+            self.assertIn(f"<|specialization_{specialization_id}|>", self.vocabulary)
+        for teacher_id in catalog.teachers_by_id:
+            self.assertIn(f"<|teacher_{teacher_id}|>", self.vocabulary)
+        for direction in catalog.directions.values():
+            for requirement in direction.ege:
+                self.assertIn(
+                    f"<|ege_subject_{requirement.subject_id}|>", self.vocabulary
+                )
+        for direction_id in catalog.direction_order:
+            for subject_id in catalog.subject_ids_of(direction_id):
+                self.assertIn(f"<|exam_{subject_id}|>", self.vocabulary)
+
+    def test_every_generated_token_is_in_the_vocabulary(self):
+        rng = random.Random(4)
+        known = set(self.vocabulary)
+        for situation in range(1, 10):
+            for index in range(10):
+                trajectory = generate_one(
+                    index, rng, self.world, situation_type=situation
+                )
+                text = to_tokenized_text(trajectory, self.world)
+                for token in text.split():
+                    self.assertIn(token, known)

@@ -15,10 +15,10 @@ from __future__ import annotations
 
 import csv
 from collections.abc import Sequence
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
-from masters_thesis.generator.catalog import World
+from masters_thesis.generator.catalog import Settings, World, load_world
 from masters_thesis.generator.models import (
     ACADEMIC_LEAVE,
     RISK_EXPULSION,
@@ -78,6 +78,99 @@ _EGE_SCORE_BINS: tuple[tuple[int, str], ...] = (
     (70, "70_79"),
     (60, "60_69"),
 )
+
+_STUDY_SEMESTERS = 8
+_MAX_LEAVE_EXTRA_SLOTS = 2
+
+
+def token_vocabulary(config_dir: Path | None = None) -> list[str]:
+    """Return every special token the generator can emit, in stable order.
+
+    The vocabulary expands catalog identifiers (regions, directions,
+    specializations, exam subjects and teachers) and config-dependent value
+    bins, so it can be used to extend a tokenizer's special tokens directly.
+    """
+
+    return _token_vocabulary(load_world(config_dir))
+
+
+def _token_vocabulary(world: World) -> list[str]:
+    catalog = world.catalog
+    settings = world.settings
+    tokens: list[str] = []
+    seen: set[str] = set()
+
+    def add(token: str) -> None:
+        if token not in seen:
+            seen.add(token)
+            tokens.append(token)
+
+    for token in _EVENT_TOKENS.values():
+        add(token)
+    for year in range(_max_relative_year(settings) + 1):
+        add(f"<|year_rel_{year}|>")
+    for month in range(1, 13):
+        add(f"<|month_{month}|>")
+    for day in range(1, 32):
+        add(f"<|day_{day}|>")
+    for _low, _high, token in _DT_BINS:
+        add(token)
+
+    add("<|sex_m|>")
+    add("<|sex_f|>")
+    for age in range(settings.age_min, settings.age_max + 1):
+        add(age_token(age))
+    for region_id in catalog.region_order:
+        add(f"<|region_{region_id}|>")
+    for direction_id in catalog.direction_order:
+        add(f"<|direction_{direction_id}|>")
+    for specialization_id in catalog.specializations:
+        add(f"<|specialization_{specialization_id}|>")
+
+    ege_subjects: list[str] = []
+    for direction_id in catalog.direction_order:
+        for requirement in catalog.directions[direction_id].ege:
+            if requirement.subject_id not in ege_subjects:
+                ege_subjects.append(requirement.subject_id)
+    for subject_id in ege_subjects:
+        add(f"<|ege_subject_{subject_id}|>")
+    for score in range(settings.ege_min, settings.ege_max + 1):
+        add(ege_score_token(score, settings.ege_min))
+
+    planned_subjects: set[str] = set()
+    for direction_id in catalog.direction_order:
+        planned_subjects.update(catalog.subject_ids_of(direction_id))
+    for subject_id in catalog.subjects:
+        if subject_id in planned_subjects:
+            add(f"<|exam_{subject_id}|>")
+    parities = {
+        "even" if year % 2 == 0 else "odd"
+        for year in range(settings.cohort_min, settings.cohort_max + 1)
+    }
+    for teacher in catalog.teachers_by_id.values():
+        if teacher.subject_id in planned_subjects and teacher.parity in parities:
+            add(f"<|teacher_{teacher.id}|>")
+
+    for attempt in (1, 2, 3):
+        add(f"<|attempt_{attempt}|>")
+    for grade in (2, 3, 4, 5):
+        add(f"<|grade_{grade}|>")
+    return tokens
+
+
+def _max_relative_year(settings: Settings) -> int:
+    max_slot = _STUDY_SEMESTERS - 1 + _MAX_LEAVE_EXTRA_SLOTS
+    max_day = (
+        max_slot * settings.semester_length
+        + max(
+            settings.exam_window[1] + settings.admin_lag_max,
+            settings.admin_window[1],
+        )
+    )
+    return max(
+        (date(year, 9, 1) + timedelta(days=max_day)).year - year
+        for year in range(settings.cohort_min, settings.cohort_max + 1)
+    )
 
 
 def to_tokenized_text(trajectory: Trajectory, world: World) -> str:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import heapq
 import random
 from dataclasses import dataclass, replace
+from datetime import date, timedelta
 
 from masters_thesis.generator.ability import (
     Covariates,
@@ -91,6 +92,7 @@ class Builder:
         self.rng = rng
         self.student_id = student_id
         self.situation_type = situation_type
+        self.enroll_date = date(covariates.cohort_year, 9, 1)
         self.direction_id = direction_id
         self.original_direction = direction_id
         self.covariates = covariates
@@ -336,7 +338,7 @@ class Builder:
             grade = self._grade(subject, policy, semester, attempt, teacher.kind)
             self.events.append(
                 Event(
-                    moment,
+                    self._date(moment),
                     1,
                     GradePayload(
                         subject_id=subject.id,
@@ -352,7 +354,9 @@ class Builder:
                 failures.append(subject)
                 continue
             if attempt == 3:
-                self.outcome = Outcome(RISK_EXPULSION, moment + self._lag())
+                self.outcome = Outcome(
+                    RISK_EXPULSION, self._date(moment + self._lag())
+                )
                 return SemesterResult(slot, True, failures, max(exam_days.values()))
             heapq.heappush(queue, (days[attempt + 1][subject.id], subject.id, attempt + 1))
         return SemesterResult(slot, False, failures, max(exam_days.values()))
@@ -386,7 +390,7 @@ class Builder:
         leave_local = result.max_attempt1_local + 1
         if leave_local >= self.settings.retake1_window[0]:
             raise RuntimeError("academic leave collided with the retake window")
-        leave_time = result.slot * self.settings.semester_length + leave_local
+        leave_time = self._date(result.slot * self.settings.semester_length + leave_local)
         self.events.append(Event(leave_time, 4, TransferPayload(ACADEMIC_LEAVE)))
         return_slot = result.slot + 2 if result.slot % 2 == 0 else result.slot + 1
         if result.failures:
@@ -406,7 +410,7 @@ class Builder:
             moment = slot * self.settings.semester_length + days[subject.id]
             self.events.append(
                 Event(
-                    moment,
+                    self._date(moment),
                     1,
                     GradePayload(
                         subject_id=subject.id,
@@ -421,7 +425,9 @@ class Builder:
         if scenario.transfer_direction_id is None or scenario.transfer_after is None:
             raise RuntimeError("internal transfer is missing a destination")
         day = self._admin_day(self.closed_slot[scenario.transfer_after])
-        self.events.append(Event(day, 4, TransferPayload(scenario.transfer_direction_id)))
+        self.events.append(
+            Event(self._date(day), 4, TransferPayload(scenario.transfer_direction_id))
+        )
         self.transfer_day = day
         self.direction_id = scenario.transfer_direction_id
         self.transferred = True
@@ -441,7 +447,7 @@ class Builder:
                 end = max(start, end - 4)
             base = self.closed_slot[4] * self.settings.semester_length
             day = base + self.rng.randint(start, end)
-        self.events.append(Event(day, 3, SpecializationPayload(spec_id)))
+        self.events.append(Event(self._date(day), 3, SpecializationPayload(spec_id)))
         self.spec_id = spec_id
         self.spec_done = True
         self.last_spec_time = day
@@ -456,11 +462,15 @@ class Builder:
             earliest = self.last_spec_time + 1
         if earliest > latest:
             raise RuntimeError("no admin day left after specialization")
-        self.outcome = Outcome(RISK_TRANSFER, self.rng.randint(earliest, latest))
+        self.outcome = Outcome(
+            RISK_TRANSFER, self._date(self.rng.randint(earliest, latest))
+        )
 
     def _graduate(self) -> None:
         last_exam = max(event.time for event in self.events if event.kind == 1)
-        self.outcome = Outcome(RISK_GRADUATION, last_exam + self._lag())
+        self.outcome = Outcome(
+            RISK_GRADUATION, last_exam + timedelta(days=self._lag())
+        )
 
     def _enroll(self) -> None:
         payload = EnrollmentPayload(
@@ -470,7 +480,7 @@ class Builder:
             age=self.covariates.age,
             region_id=self.covariates.region_id,
         )
-        self.events.append(Event(0, 2, payload))
+        self.events.append(Event(self.enroll_date, 2, payload))
 
     def _latents(self, scenario: Scenario) -> Latents:
         exit_after = scenario.exit_after
@@ -489,6 +499,9 @@ class Builder:
             post_spec_regime=scenario.post_mode,
             transfer_direction_id=scenario.transfer_direction_id,
         )
+
+    def _date(self, day: int) -> date:
+        return self.enroll_date + timedelta(days=day)
 
     def _place(self, subject_ids: list[str], window: tuple[int, int]) -> dict[str, int]:
         return assign_days(

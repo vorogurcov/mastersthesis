@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import date
 
 ACADEMIC_LEAVE = "academic_leave"
 
@@ -73,7 +74,7 @@ Payload = GradePayload | EnrollmentPayload | SpecializationPayload | TransferPay
 
 @dataclass(frozen=True, slots=True)
 class Event:
-    time: int
+    time: date
     kind: int
     payload: Payload
 
@@ -81,7 +82,7 @@ class Event:
 @dataclass(frozen=True, slots=True)
 class Outcome:
     risk: int
-    time: int
+    time: date
 
 
 @dataclass(frozen=True, slots=True)

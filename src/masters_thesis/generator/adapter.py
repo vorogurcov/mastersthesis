@@ -4,18 +4,18 @@ The story uses a compact event grammar: one record per line, fields separated
 by single spaces. Field order is fixed, so service words such as ``В ДНЕ`` or
 ``ПОПЫТКА`` are not needed.
 
-    ЗАЧ <М|Ж> <регион> <возраст> <направление> ЕГЭ <балл> <предмет> ... <день>
-    ЭКЗ <экзамен> <оценка> <ФИО> <день> <попытка>
-    СПЕЦ <специализация> <день>
-    ПЕР <направление> <день>
-    АКАД <день>
-    ОТЧ <день>
-    ВЫП <день>
-    УНИ <день>
+    ЗАЧ <М|Ж> <регион> <возраст> <направление> ЕГЭ <балл> <предмет> ... <дата>
+    ЭКЗ <экзамен> <оценка> <ФИО> <дата> <попытка>
+    СПЕЦ <специализация> <дата>
+    ПЕР <направление> <дата>
+    АКАД <дата>
+    ОТЧ <дата>
+    ВЫП <дата>
+    УНИ <дата>
 
-``ЗАЧ`` opens the stream, ``ОТЧ``/``ВЫП``/``УНИ`` close it. The day is always
-read from its fixed position: the last field, except for ``ЭКЗ``, where it is
-followed by the attempt number. Short fixed codes keep the text compact for the
+``ЗАЧ`` opens the stream, ``ОТЧ``/``ВЫП``/``УНИ`` close it. The date is written
+in ISO format (``YYYY-MM-DD``) and always read from its fixed position: the last
+field, except for ``ЭКЗ``, where it is followed by the attempt number. Short fixed codes keep the text compact for the
 tokenizer without dropping any value.
 """
 
@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import csv
 from collections.abc import Sequence
+from datetime import date
 from pathlib import Path
 
 from masters_thesis.generator.catalog import World
@@ -63,14 +64,24 @@ def to_text(trajectory: Trajectory, world: World) -> str:
     return "\n".join(lines)
 
 
-def write_train_csv(trajectories: Sequence[Trajectory], path: Path, world: World) -> None:
-    """Write ``student_id,text`` in UTF-8. Newlines inside ``text`` stay in the cell."""
+def write_train_csv(
+    trajectories: Sequence[Trajectory | str], path: Path, world: World
+) -> None:
+    """Write ``student_id,text`` in UTF-8. Newlines inside ``text`` stay in the cell.
+
+    Already rendered tokenized strings may be passed instead of trajectories.
+    """
 
     with Path(path).open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["student_id", "text"])
-        for trajectory in trajectories:
-            writer.writerow([trajectory.student_id, to_text(trajectory, world)])
+        for index, trajectory in enumerate(trajectories, start=1):
+            if isinstance(trajectory, str):
+                writer.writerow([index, trajectory])
+            else:
+                writer.writerow(
+                    [trajectory.student_id, to_text(trajectory, world)]
+                )
 
 
 def _event_line(event: Event, world: World) -> str:
@@ -86,7 +97,7 @@ def _event_line(event: Event, world: World) -> str:
     raise ValueError(f"unknown event kind {event.kind}")
 
 
-def _enrollment_line(time: int, payload: EnrollmentPayload, world: World) -> str:
+def _enrollment_line(time: date, payload: EnrollmentPayload, world: World) -> str:
     try:
         sex = _SEX[payload.sex]
     except KeyError as exc:
@@ -97,28 +108,31 @@ def _enrollment_line(time: int, payload: EnrollmentPayload, world: World) -> str
         f"{score.score} {_name(world.catalog.subjects, score.subject_id, 'subject')}"
         for score in payload.ege
     )
-    return f"{_ENROLL} {sex} {region} {payload.age} {direction} {_EGE} {ege} {time}"
+    return f"{_ENROLL} {sex} {region} {payload.age} {direction} {_EGE} {ege} {_format_time(time)}"
 
 
-def _grade_line(time: int, payload: GradePayload, world: World) -> str:
+def _grade_line(time: date, payload: GradePayload, world: World) -> str:
     subject = _name(world.catalog.subjects, payload.subject_id, "subject")
     try:
         teacher = world.catalog.teachers_by_id[payload.teacher_id]
     except KeyError as exc:
         raise ValueError(f"unknown teacher {payload.teacher_id}") from exc
-    return f"{_GRADE} {subject} {payload.grade} {teacher.fio} {time} {payload.attempt}"
+    return (
+        f"{_GRADE} {subject} {payload.grade} {teacher.fio} "
+        f"{_format_time(time)} {payload.attempt}"
+    )
 
 
-def _specialization_line(time: int, payload: SpecializationPayload, world: World) -> str:
+def _specialization_line(time: date, payload: SpecializationPayload, world: World) -> str:
     name = _name(world.catalog.specializations, payload.specialization_id, "specialization")
-    return f"{_SPECIALIZATION} {name} {time}"
+    return f"{_SPECIALIZATION} {name} {_format_time(time)}"
 
 
-def _transfer_line(time: int, payload: TransferPayload, world: World) -> str:
+def _transfer_line(time: date, payload: TransferPayload, world: World) -> str:
     if payload.destination == ACADEMIC_LEAVE:
-        return f"{_ACADEMIC} {time}"
+        return f"{_ACADEMIC} {_format_time(time)}"
     direction = _name(world.catalog.directions, payload.destination, "direction")
-    return f"{_TRANSFER} {direction} {time}"
+    return f"{_TRANSFER} {direction} {_format_time(time)}"
 
 
 def _outcome_line(outcome: Outcome) -> str:
@@ -126,7 +140,13 @@ def _outcome_line(outcome: Outcome) -> str:
         template = _OUTCOME[outcome.risk]
     except KeyError as exc:
         raise ValueError(f"unknown risk {outcome.risk}") from exc
-    return template.format(time=outcome.time)
+    return template.format(time=_format_time(outcome.time))
+
+
+def _format_time(value: date) -> str:
+    if hasattr(value, "isoformat"):
+        return value.isoformat()
+    return str(value)
 
 
 def _name(mapping: dict, key: str, label: str) -> str:
@@ -135,3 +155,9 @@ def _name(mapping: dict, key: str, label: str) -> str:
     except KeyError as exc:
         raise ValueError(f"unknown {label} {key}") from exc
     return item.name
+
+
+from masters_thesis.generator.tokenized import (  # noqa: E402,F401
+    to_tokenized_text,
+    write_tokenized_csv,
+)

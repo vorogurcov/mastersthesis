@@ -9,16 +9,42 @@ from masters_thesis.generator.ability import sample_covariates
 from masters_thesis.generator.build import Builder
 from masters_thesis.generator.catalog import World, load_world
 from masters_thesis.generator.models import SITUATION_TYPES, Trajectory
+from masters_thesis.generator.tokenized import to_tokenized_text
 
 
 def generate(n: int, *, seed: int, config_dir: Path | None = None) -> list[Trajectory]:
     """Return ``n`` full trajectories. ``student_id`` runs from 1 through ``n``."""
 
+    _check_count(n)
+    world = load_world(config_dir)
+    return _generate_trajectories(n, seed, world)
+
+
+def generate_tokenized(
+    n: int, *, seed: int, config_dir: Path | None = None
+) -> list[str]:
+    """Return ``n`` tokenized event streams per rule 3*.
+
+    The trajectories are drawn with the same random sequence as
+    :func:`generate`; only their textual representation differs.
+    """
+
+    _check_count(n)
+    world = load_world(config_dir)
+    return [
+        to_tokenized_text(trajectory, world)
+        for trajectory in _generate_trajectories(n, seed, world)
+    ]
+
+
+def _check_count(n: int) -> None:
     if isinstance(n, bool) or not isinstance(n, int):
         raise TypeError("n must be an int")
     if n < 0:
         raise ValueError("n must be non-negative")
-    world = load_world(config_dir)
+
+
+def _generate_trajectories(n: int, seed: int, world: World) -> list[Trajectory]:
     rng = random.Random(seed)
     return [generate_one(student_id, rng, world) for student_id in range(1, n + 1)]
 

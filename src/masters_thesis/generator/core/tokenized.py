@@ -1,9 +1,10 @@
 """Render a trajectory as the tokenized event stream of rule 3*.
 
-Every event is one line of space-separated special tokens ``<|...|>``.  The
-line starts with the event type token, followed by calendar factorization of
-the event date (``year_rel``, ``month``, ``day``), the gap bin ``<|dt|>`` since
-the previous event and the event payload tokens.
+Events are concatenated into a single string of special tokens ``<|...|>``
+without spaces, commas or newlines.  Each event starts with the event type
+token, followed by calendar factorization of the event date (``year_rel``,
+``month``, ``day``), the gap bin ``<|dt|>`` since the previous event and the
+event payload tokens.
 
 The enrollment date is the first day of September of the cohort year and is
 the zero point for both ``year_rel`` and the first ``dt`` (which is therefore
@@ -170,7 +171,7 @@ def _max_relative_year(settings: Settings) -> int:
 
 
 def _to_tokenized_text(trajectory: Trajectory, world: World) -> str:
-    """Return one tokenized line per event, with the outcome on the last line."""
+    """Return all event tokens and the trailing outcome token concatenated."""
 
     if not trajectory.events:
         raise ValueError("a trajectory must contain an enrollment event")
@@ -178,20 +179,21 @@ def _to_tokenized_text(trajectory: Trajectory, world: World) -> str:
     if not hasattr(enroll_date, "year"):
         raise TypeError("event time must be a date")
     previous = enroll_date
-    lines: list[str] = []
+    tokens_out: list[str] = []
     for event in trajectory.events:
         tokens = _event_type_token(event)
         tokens.extend(_time_tokens(event.time, previous, enroll_date))
         tokens.extend(_payload_tokens(event, world))
-        lines.append(" ".join(tokens))
+        tokens_out.extend(tokens)
         previous = event.time
     outcome_token = _OUTCOME_TOKENS.get(trajectory.outcome.risk)
     if outcome_token is None:
         raise ValueError(f"unknown risk {trajectory.outcome.risk}")
-    outcome_tokens = [outcome_token]
-    outcome_tokens.extend(_time_tokens(trajectory.outcome.time, previous, enroll_date))
-    lines.append(" ".join(outcome_tokens))
-    return "\n".join(lines)
+    tokens_out.append(outcome_token)
+    tokens_out.extend(
+        _time_tokens(trajectory.outcome.time, previous, enroll_date)
+    )
+    return "".join(tokens_out)
 
 
 def _write_tokenized_csv(

@@ -1,4 +1,5 @@
 import random
+import re
 import unittest
 
 from masters_thesis.generator import StudentGenerator
@@ -61,6 +62,14 @@ class TokenVocabularyTests(unittest.TestCase):
             for subject_id in catalog.subject_ids_of(direction_id):
                 self.assertIn(f"<|exam_{subject_id}|>", self.vocabulary)
 
+    def test_tokenized_text_is_concatenated_without_separators(self):
+        trajectory = self.generator.generate(1, seed=1)[0]
+        text = self.generator.to_tokenized_text(trajectory)
+        tokens = re.findall(r"<\|[^|]+\|>", text)
+        self.assertEqual("".join(tokens), text)
+        for separator in (" ", ",", "\n"):
+            self.assertNotIn(separator, text)
+
     def test_every_generated_token_is_in_the_vocabulary(self):
         rng = random.Random(4)
         known = set(self.vocabulary)
@@ -70,5 +79,5 @@ class TokenVocabularyTests(unittest.TestCase):
                     index, rng, situation_type=situation
                 )
                 text = self.generator.to_tokenized_text(trajectory)
-                for token in text.split():
+                for token in re.findall(r"<\|[^|]+\|>", text):
                     self.assertIn(token, known)

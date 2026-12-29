@@ -12,3 +12,6 @@ wheels/
 
 # Text for diploma
 text
+
+# Data folders
+data
